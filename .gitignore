@@ -1,0 +1,33 @@
+# zależności
+node_modules/
+
+# build
+dist/
+build/
+.next/
+.output/
+
+# zmienne środowiskowe (klucze API, hasła)
+.env
+.env.*
+!.env.example
+
+# logi
+*.log
+npm-debug.log*
+
+# cache i narzędzia
+.cache/
+.vite/
+.parcel-cache/
+coverage/
+
+# system i edytory
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+supabase/.temp/
+.tanstack/
+.wrangler/
