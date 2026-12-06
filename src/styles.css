@@ -4,12 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system – "Manufaktura spojrzenia i gestu"
- * Paleta wyciągnięta z logo: kremowe tło, głęboka czerń atramentu,
- * szczotkowane złoto i pudrowy nude (kolor paznokci z logo).
- */
-
 @theme inline {
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Montserrat", system-ui, sans-serif;
@@ -62,13 +56,13 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.975 0.008 60);        /* krem z logo */
-  --foreground: oklch(0.2 0.008 50);          /* atrament */
+  --background: oklch(0.975 0.008 60);
+  --foreground: oklch(0.2 0.008 50);
   --card: oklch(0.993 0.004 60);
   --card-foreground: oklch(0.2 0.008 50);
   --popover: oklch(0.993 0.004 60);
   --popover-foreground: oklch(0.2 0.008 50);
-  --primary: oklch(0.22 0.01 50);             /* przyciski główne – czerń */
+  --primary: oklch(0.22 0.01 50);
   --primary-foreground: oklch(0.975 0.008 60);
   --secondary: oklch(0.94 0.018 60);
   --secondary-foreground: oklch(0.22 0.01 50);
@@ -81,8 +75,8 @@
   --border: oklch(0.88 0.025 70);
   --input: oklch(0.85 0.03 70);
   --ring: oklch(0.6 0.09 75);
-  --gold: oklch(0.72 0.09 78);                /* złoto dekoracyjne */
-  --gold-deep: oklch(0.5 0.08 70);            /* złoto do tekstu (AA) */
+  --gold: oklch(0.72 0.09 78);
+  --gold-deep: oklch(0.5 0.08 70);
   --nude: oklch(0.78 0.04 45);
   --cream: oklch(0.96 0.014 60);
 
@@ -133,7 +127,6 @@
   }
 }
 
-/* Mała, rozstrzelona etykieta jak "SPOJRZENIA I GESTU" w logo */
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.72rem;
@@ -143,7 +136,6 @@
   font-weight: 500;
 }
 
-/* Złota linia jak w logo */
 @utility gold-rule {
   height: 1px;
   background: var(--gradient-gold);
@@ -157,7 +149,6 @@
   background-image: var(--gradient-gold);
 }
 
-/* Subtelne pojawianie się przy przewijaniu */
 @utility reveal {
   opacity: 0;
   transform: translateY(18px);

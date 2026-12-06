@@ -15,6 +15,7 @@ begin
     values (slot, 'B', '123456789', 'Manicure', true, true) returning id into request_b;
 
   update public.booking_requests set status = 'potwierdzone' where id = request_a;
+  assert (select status from public.booking_requests where id = request_b) = 'oczekuje';
   update public.booking_requests set status = 'odrzucone' where id = request_b;
   assert (select is_booked from public.slots where id = slot), 'Odrzucenie B zwolniło potwierdzony termin A';
 
@@ -29,6 +30,33 @@ begin
   assert not (select is_booked from public.slots where id = slot), 'Anulowanie A nie zwolniło terminu';
 
   update public.booking_requests set status = 'potwierdzone' where id = request_b;
+  begin
+    delete from public.booking_requests where id = request_b;
+    raise exception 'test_expected_rejection';
+  exception when raise_exception then
+    assert sqlerrm = 'booking_not_closed';
+  end;
+  begin
+    delete from public.slots where id = slot;
+    raise exception 'test_expected_rejection';
+  exception when raise_exception then
+    assert sqlerrm = 'slot_has_confirmed_booking';
+  end;
+  begin
+    update public.booking_requests set closed_at = now() where id = request_b;
+    raise exception 'test_expected_rejection';
+  exception when raise_exception then
+    assert sqlerrm = 'booking_not_ready_to_close';
+  end;
+  update public.slots set starts_at = now() - interval '1 minute' where id = slot;
+  begin
+    delete from public.booking_requests where id = request_b;
+    raise exception 'test_expected_rejection';
+  exception when raise_exception then
+    assert sqlerrm = 'booking_not_closed';
+  end;
+  update public.booking_requests set slot_starts_at = now() - interval '1 minute' where id = request_b;
+  update public.booking_requests set closed_at = now() where id = request_b;
   delete from public.booking_requests where id = request_b;
   assert not (select is_booked from public.slots where id = slot), 'Usunięcie potwierdzonego zgłoszenia nie zwolniło terminu';
 end $$;

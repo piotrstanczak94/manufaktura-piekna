@@ -1,7 +1,5 @@
-# zależności
 node_modules/
 
-# build
 dist/
 build/
 .next/
@@ -12,18 +10,15 @@ build/
 .env.*
 !.env.example
 
-# logi
 /portfolio-originals/
 *.log
 npm-debug.log*
 
-# cache i narzędzia
 .cache/
 .vite/
 .parcel-cache/
 coverage/
 
-# system i edytory
 .DS_Store
 Thumbs.db
 .vscode/
@@ -32,3 +27,5 @@ Thumbs.db
 supabase/.temp/
 .tanstack/
 .wrangler/
+
+portfolio-originals/

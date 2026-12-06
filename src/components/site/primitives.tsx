@@ -1,9 +1,7 @@
-// Małe, wspólne klocki: animacja przy przewijaniu, nagłówek sekcji, placeholder zdjęcia.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Delikatne pojawienie się elementu przy przewijaniu. */
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -48,7 +46,6 @@ export function Section({ id, children, className }: { id: string; children: Rea
   );
 }
 
-/** Zdjęcie lub wyraźnie oznaczony placeholder, gdy brak pliku. */
 export function Photo({ src, alt, label, className }: { src?: string | undefined; alt: string; label: string; className?: string }) {
   if (src) {
     return <img src={src} alt={alt} loading="lazy" decoding="async" className={cn("size-full object-cover", className)} />;

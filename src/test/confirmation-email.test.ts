@@ -50,6 +50,17 @@ it("retries a temporary sender rejection before the server accepts the message",
     responseCode: 450,
     response: "450 4.1.8: Sender address rejected: Domain not found",
   }));
-  await expect(notifyStylistOfNewBooking()).resolves.toBeUndefined();
+  await expect(notifyStylistOfNewBooking()).resolves.toBe("sent");
   expect(sendMail).toHaveBeenCalledTimes(2);
+});
+
+it("does not resend after the connection drops with an unknown delivery result", async () => {
+  vi.stubEnv("SMTP_PASSWORD", "test");
+  sendMail.mockRejectedValueOnce(Object.assign(new Error("Connection closed"), { command: "DATA", code: "ECONNECTION" }));
+  await expect(sendVisitEmail({
+    email: "client@example.com",
+    service: "Manicure",
+    slot_starts_at: "2026-12-10T16:00:00Z",
+  }, "potwierdzone")).rejects.toMatchObject({ delivery: "unknown" });
+  expect(sendMail).toHaveBeenCalledOnce();
 });

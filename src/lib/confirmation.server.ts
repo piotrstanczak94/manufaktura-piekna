@@ -41,22 +41,43 @@ async function sendMail(to: string, message: { subject: string; text: string }) 
   }
 }
 
-export async function notifyStylistOfNewBooking() {
-  await sendMail(contact.email, newBookingMessage);
+function wasRejected(error: unknown) {
+  const smtp = smtpErrorSchema.safeParse(error);
+  const code = smtp.success ? smtp.data.responseCode : undefined;
+  return code !== undefined && code >= 400 && code < 600;
+}
+
+export async function notifyStylistOfNewBooking(): Promise<"sent" | "failed" | "unknown"> {
+  if (!process.env["SMTP_PASSWORD"]) return "failed";
+  try {
+    await sendMail(contact.email, newBookingMessage);
+    return "sent";
+  } catch (error) {
+    return wasRejected(error) ? "failed" : "unknown";
+  }
+}
+
+export class VisitEmailError extends Error {
+  constructor(public delivery: "failed" | "unknown", message: string) {
+    super(message);
+  }
 }
 
 export async function sendVisitEmail(visit: { email: string | null; service: string; slot_starts_at: string | null }, status: VisitDecision) {
-  if (!process.env["SMTP_PASSWORD"]) throw new Error("Status zapisany. Skonfiguruj pocztę Hostinger i ponów wysyłkę.");
+  if (!process.env["SMTP_PASSWORD"]) throw new VisitEmailError("failed", "Status zapisany. Skonfiguruj pocztę Hostinger i ponów wysyłkę.");
   const email = z.string().email().safeParse(visit.email);
-  if (!email.success || !visit.slot_starts_at) throw new Error("Do wysyłki potrzebne są adres e-mail i data wizyty.");
+  if (!email.success || !visit.slot_starts_at) throw new VisitEmailError("failed", "Do wysyłki potrzebne są adres e-mail i data wizyty.");
   const when = new Intl.DateTimeFormat("pl-PL", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Warsaw" })
     .format(new Date(visit.slot_starts_at));
   try {
     await sendMail(email.data, visitDecisionMessage(visit.service, when, status));
   } catch (error) {
     if (isSenderDomainRejected(error)) {
-      throw new Error("Status zapisany. Hostinger odrzucił domenę nadawcy, więc wiadomość nie została wysłana. Ponów wysyłkę po naprawie domeny w Hostingerze.");
+      throw new VisitEmailError("failed", "Status zapisany. Hostinger odrzucił domenę nadawcy, więc wiadomość nie została wysłana. Ponów wysyłkę po naprawie domeny w Hostingerze.");
     }
-    throw new Error("Status zapisany, ale serwer poczty nie potwierdził wysyłki. Przed ponowieniem sprawdź, czy wiadomość dotarła.");
+    if (wasRejected(error)) {
+      throw new VisitEmailError("failed", "Status zapisany. Serwer poczty odrzucił wiadomość.");
+    }
+    throw new VisitEmailError("unknown", "Status zapisany. Sprawdź w Hostingerze, czy wiadomość została wysłana, i odnotuj wynik w panelu.");
   }
 }

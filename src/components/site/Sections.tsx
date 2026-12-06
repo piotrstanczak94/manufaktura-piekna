@@ -1,4 +1,3 @@
-// Proste sekcje treściowe: Hero, Jak to działa, Zasady, Usługi, Certyfikaty, O mnie, FAQ.
 import { useState } from "react";
 import { Check, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";

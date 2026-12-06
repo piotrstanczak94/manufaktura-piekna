@@ -1,5 +1,3 @@
-// Wolne terminy + formularz zgłoszenia modelki. To NIE jest automatyczna rezerwacja:
-// zgłoszenie dostaje status "oczekuje", stylistka potwierdza je ręcznie.
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -39,7 +37,6 @@ export function Booking() {
     },
   });
 
-  // Grupowanie terminów po dniu – godziny wynikają wyłącznie z dodanych slotów
   const days = useMemo(() => {
     const map = new Map<string, Slot[]>();
     for (const s of slots) {
@@ -175,7 +172,7 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
     setPending(true);
     setError(null);
     try {
-      await send({
+      const result = await send({
         data: {
           slotId: slot.id,
           name: String(f.get("name") ?? ""),
@@ -190,6 +187,10 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
           website: String(f.get("website") ?? ""),
         },
       });
+      if (!result.ok) {
+        setError(bookingFeedback.rateLimited);
+        return;
+      }
       onDone({ email, service, startsAt: slot.starts_at });
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
@@ -208,13 +209,12 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
           {formatVisit(slot.starts_at)}
         </strong>
       </p>
-      {/* Honeypot – ukryte pole dla botów */}
       <div className="hidden" aria-hidden>
         <label>Strona www <input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="b-name" label="Imię *"><Input id="b-name" name="name" required minLength={2} maxLength={80} autoComplete="given-name" /></Field>
-        <Field id="b-phone" label="Telefon *"><Input id="b-phone" name="phone" type="tel" required pattern="[+\d\s()\-]{9,20}" autoComplete="tel" /></Field>
+        <Field id="b-phone" label="Telefon *"><Input id="b-phone" name="phone" type="tel" required pattern={String.raw`[+\d\s\(\)\-]{9,20}`} autoComplete="tel" /></Field>
       </div>
       <Field id="b-email" label={bookingEmailLabel}><Input id="b-email" name="email" type="email" required maxLength={120} autoComplete="email" /></Field>
       <Field id="b-service" label="Usługa *">

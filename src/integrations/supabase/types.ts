@@ -7,8 +7,8 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+
+
   __InternalSupabase: {
     PostgrestVersion: "14.18"
   }
@@ -16,9 +16,12 @@ export type Database = {
     Tables: {
       booking_requests: {
         Row: {
+          stylist_email_status: "sending" | "sent" | "failed" | "unknown" | null
+          closed_at: string | null
+          email_attempted_at: string | null
           visit_location: "studio" | "mobile" | null
           travel_area: string | null
-          confirmation_email_status: "sending" | "sent" | "failed" | null
+          confirmation_email_status: "sending" | "sent" | "failed" | "unknown" | null
           consent_photos: boolean
           consent_rodo: boolean
           created_at: string
@@ -33,9 +36,12 @@ export type Database = {
           status: Database["public"]["Enums"]["booking_status"]
         }
         Insert: {
+          stylist_email_status?: "sending" | "sent" | "failed" | "unknown" | null
+          closed_at?: string | null
+          email_attempted_at?: string | null
           visit_location?: "studio" | "mobile" | null
           travel_area?: string | null
-          confirmation_email_status?: "sending" | "sent" | "failed" | null
+          confirmation_email_status?: "sending" | "sent" | "failed" | "unknown" | null
           consent_photos: boolean
           consent_rodo: boolean
           created_at?: string
@@ -50,9 +56,12 @@ export type Database = {
           status?: Database["public"]["Enums"]["booking_status"]
         }
         Update: {
+          stylist_email_status?: "sending" | "sent" | "failed" | "unknown" | null
+          closed_at?: string | null
+          email_attempted_at?: string | null
           visit_location?: "studio" | "mobile" | null
           travel_area?: string | null
-          confirmation_email_status?: "sending" | "sent" | "failed" | null
+          confirmation_email_status?: "sending" | "sent" | "failed" | "unknown" | null
           consent_photos?: boolean
           consent_rodo?: boolean
           created_at?: string
@@ -147,6 +156,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      submit_booking: {
+        Args: {
+          p_slot_id: string
+          p_name: string
+          p_phone: string
+          p_email: string
+          p_service: string
+          p_location: "studio" | "mobile"
+          p_area: string | null
+          p_message: string | null
+          p_consent_photos: boolean
+        }
+        Returns: string | null
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

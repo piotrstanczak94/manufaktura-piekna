@@ -1,4 +1,3 @@
-// Portfolio: zakładki, siatka z lightboxem i suwak przed/po.
 import { useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -24,7 +23,6 @@ function Grid({ items, onOpen }: { items: PortfolioItem[]; onOpen: (i: Portfolio
   );
 }
 
-/** Suwak przed/po – sterowany zwykłym polem range (obsługa klawiatury). */
 function BeforeAfter({ before, after, caption, ratio = "2 / 1" }: { before?: string | undefined; after?: string | undefined; caption: string; ratio?: string | undefined }) {
   const [pos, setPos] = useState(50);
   return (

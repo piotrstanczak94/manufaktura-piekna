@@ -1,4 +1,3 @@
-// Przypięta nawigacja z płynnym przewijaniem; na mobile menu hamburger.
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { brand, nav } from "@/content/siteContent";

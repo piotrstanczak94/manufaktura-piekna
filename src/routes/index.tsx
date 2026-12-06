@@ -11,7 +11,6 @@ const title = "Modelki do stylizacji paznokci i rzęs – Poznań | Manufaktura 
 const description =
   "Szukam modelek: stylizacja paznokci Poznań (hybryda, żel, przedłużanie) i przedłużanie rzęs Poznań. Ciepła atmosfera, symboliczna opłata za materiały.";
 
-// Uproszczone dane strukturalne – bez adresu (jeszcze nieznany)
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",

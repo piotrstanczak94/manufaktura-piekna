@@ -1,5 +1,3 @@
-// Server-side Supabase client with service role key - bypasses RLS.
-// Use this for admin operations in server functions and server routes only.
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 

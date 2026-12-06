@@ -1,5 +1,3 @@
-// TODO: Funkcje "na później" – gotowe komponenty, renderowane tylko gdy
-// SHOW_PRICING / SHOW_BOOKING w siteContent.ts zostaną ustawione na true.
 import { pricing } from "@/content/siteContent";
 import { Section, SectionHeading } from "./primitives";
 

@@ -1,12 +1,3 @@
-/**
- * ============================================================
- *  CAŁA EDYTOWALNA TREŚĆ STRONY
- *  Zmieniaj teksty, linki, listy i zdjęcia tylko tutaj.
- * ============================================================
- */
-
-// --- Flagi funkcji "na później" -------------------------------
-// TODO: włączyć, gdy pojawi się cennik / pełna rezerwacja online.
 export const SHOW_PRICING = false;
 export const SHOW_BOOKING = false;
 
@@ -46,8 +37,8 @@ export const privacy = {
     ["Kontakt e-mail", "Gdy piszesz na firmową skrzynkę, otrzymujemy Twój adres e-mail, treść wiadomości i dane, które w niej podasz. Używamy ich do odpowiedzi i prowadzenia korespondencji. Podstawą jest uzasadniony interes administratorki polegający na odpowiadaniu na zapytania (art. 6 ust. 1 lit. f RODO)."],
     ["Zdjęcia prac", "Formularz zawiera osobną zgodę na wykonanie i publikację zdjęć prac w portfolio i mediach społecznościowych marki (art. 6 ust. 1 lit. a RODO). Zgoda jest dobrowolna, a jej brak nie wpływa na udział w naborze. Zdjęcia bez twarzy mogą pojawić się na Instagramie, Facebooku i w portfolio na stronie. Zgodę możesz wycofać, pisząc na adres podany poniżej. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania."],
     ["Okres przechowywania", "Dane zgłoszenia usuwamy po zakończeniu wizyty albo po zamknięciu sprawy, jeśli wizyta się nie odbędzie. Korespondencję usuwamy po załatwieniu sprawy. Dane niezbędne do wykonania obowiązku prawnego przechowujemy przez okres wymagany przepisami. Zdjęcia pozostają opublikowane do wycofania zgody albo do wcześniejszego usunięcia przez administratorkę. W okresie publikacji przechowujemy informacje potrzebne do wykazania zgody oddzielnie od zgłoszenia."],
-    ["Dostawcy i przekazywanie danych", "Stronę i pocztę obsługuje Hostinger. Główna baza zgłoszeń w Supabase jest w regionie West EU (Irlandia). Zdjęcia publikowane na Instagramie lub Facebooku trafiają do Meta i są dostępne dla odbiorców tych usług. Dostawcy mogą przetwarzać dane poza EOG. Informacje o stosowanych zabezpieczeniach, w tym standardowych klauzulach umownych, można uzyskać u administratorki."],
-    ["Dane techniczne", "Strona pobiera czcionki z Google Fonts. Przy tym połączeniu przeglądarka przekazuje Google m.in. adres IP. Panel stylistki zapisuje sesję logowania w pamięci przeglądarki. Kod strony nie zawiera narzędzi analitycznych ani reklamowych."],
+    ["Dostawcy i przekazywanie danych", "Stronę i pocztę obsługuje Hostinger. Po zgłoszeniu stylistka otrzymuje powiadomienie bez danych klientki. Wiadomość z decyzją zawiera informacje o zgłoszonej usłudze i terminie. Główna baza zgłoszeń w Supabase jest w regionie West EU (Irlandia). Zdjęcia publikowane na Instagramie lub Facebooku trafiają do Meta i są dostępne dla odbiorców tych usług. Dostawcy mogą przetwarzać dane poza EOG. Informacje o stosowanych zabezpieczeniach, w tym standardowych klauzulach umownych, można uzyskać u administratorki."],
+    ["Dane techniczne", "Strona pobiera czcionki z Google Fonts. Przy tym połączeniu przeglądarka przekazuje Google m.in. adres IP. Panel stylistki zapisuje sesję logowania w pamięci przeglądarki. Kod strony nie zawiera narzędzi analitycznych ani reklamowych. Aby ograniczyć spam, przez okres do kolejnego zgłoszenia po zakończeniu bieżącego okna limitu przechowujemy licznik i skrót adresu e-mail. Podstawą jest uzasadniony interes administratorki polegający na ochronie formularza i dostępności strony (art. 6 ust. 1 lit. f RODO)."],
     ["Twoje prawa", "W zależności od podstawy przetwarzania możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub przeniesienia, wnieść sprzeciw oraz wycofać zgodę. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych."],
   ],
   contactTitle: "Kontakt w sprawie danych",
@@ -121,7 +112,6 @@ export const services = [
   },
 ];
 
-// Lista usług w formularzu zgłoszenia
 export const visitLocation = {
   label: "Miejsce wizyty *",
   studio: "U stylistki w domowym studiu",
@@ -151,6 +141,8 @@ export const serviceOptions = [
 ];
 
 export const bookingFeedback = {
+  unavailable: "Ten termin nie jest już dostępny.",
+  rateLimited: "Zbyt wiele zgłoszeń. Spróbuj ponownie za kilka minut.",
   noSlots: "Aktualnie brak wolnych terminów.",
   ask: "Zapytaj e-mailem o kolejny termin",
   emailSubject: "Pytanie o wolne terminy",
@@ -226,7 +218,6 @@ export const faq = [
   },
 ];
 
-// Placeholder cennika – nieużywany, dopóki SHOW_PRICING = false
 export const pricing = [
   { name: "Manicure hybrydowy", price: "— zł" },
   { name: "Stylizacja żelowa", price: "— zł" },
