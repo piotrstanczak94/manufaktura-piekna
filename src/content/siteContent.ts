@@ -9,6 +9,12 @@ export const brand = {
   logo: "/images/logo.webp",
 };
 
+export const seo = {
+  title: "Modelki do stylizacji paznokci i rzęs – Poznań | Manufaktura spojrzenia i gestu",
+  description: "Szukam modelek: stylizacja paznokci Poznań (hybryda, żel, przedłużanie) i przedłużanie rzęs Poznań. Ciepła atmosfera, symboliczna opłata za materiały.",
+  privacyTitle: "Polityka prywatności",
+};
+
 export const contact = {
   email: "kontakt@spojrzenie-i-gest.pl",
   title: "Masz pytanie?",

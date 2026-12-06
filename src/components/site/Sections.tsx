@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section id="top" className="px-5 pb-20 pt-10 sm:pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
-        <Reveal className="text-center md:text-left">
+        <div className="text-center md:text-left">
           <h1 className="text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground md:mx-0 mx-auto">{hero.subtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
@@ -21,17 +21,17 @@ export function Hero() {
               <a href="#portfolio">{hero.secondaryCta}</a>
             </Button>
           </div>
-        </Reveal>
-        <Reveal className="hidden md:block" delay={150}>
+        </div>
+        <picture className="hidden md:block">
+          <source media="(min-width: 48rem)" srcSet={brand.logo} />
           <img
-            src={brand.logo}
             alt={`Logo ${brand.name} – stylizacja rzęs i paznokci`}
             width={896}
             height={896}
             fetchPriority="high"
             className="mx-auto w-full max-w-md rounded-[2rem] shadow-soft"
           />
-        </Reveal>
+        </picture>
       </div>
     </section>
   );
@@ -82,7 +82,7 @@ export function Services() {
       <div className="grid gap-6 md:grid-cols-2">
         {services.map((s, i) => (
           <Reveal key={s.key} delay={i * 120}>
-            <article className="h-full rounded-2xl border border-border bg-background p-8 sm:p-10">
+            <article id={`uslugi-${s.key}`} className="h-full rounded-2xl border border-border bg-background p-8 sm:p-10">
               <h3 className="text-4xl">{s.title}</h3>
               <div className="gold-rule mt-4 w-12" aria-hidden />
               <p className="mt-5 text-muted-foreground">{s.text}</p>

@@ -5,7 +5,6 @@ import { Link } from "@tanstack/react-router";
 import { format } from "date-fns";
 import { pl } from "date-fns/locale";
 import { CalendarHeart, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +25,7 @@ export function Booking() {
   const { data: slots = [], isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: ["free-slots"],
     queryFn: async () => {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase
         .from("slots")
         .select("id, starts_at")

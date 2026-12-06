@@ -11,7 +11,12 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
     react(),
-    command === "build" && nitro({ preset: "node-server" }),
+    command === "build" && nitro({
+      preset: "node-server",
+      routeRules: {
+        "/assets/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
+      },
+    }),
   ],
   server: { host: "127.0.0.1", port: 8080 },
 }));

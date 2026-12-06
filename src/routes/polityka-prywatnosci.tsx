@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { contact, privacy } from "@/content/siteContent";
+import { brand, contact, privacy, seo } from "@/content/siteContent";
 
 export const Route = createFileRoute("/polityka-prywatnosci")({
   head: () => ({
     meta: [
-      { title: "Polityka prywatności | Manufaktura spojrzenia i gestu" },
+      { title: `${seo.privacyTitle} | ${brand.name}` },
       { name: "description", content: "Zasady przetwarzania danych osobowych i publikacji zdjęć – Manufaktura spojrzenia i gestu, Poznań." },
       { property: "og:title", content: "Polityka prywatności | Manufaktura spojrzenia i gestu" },
       { property: "og:description", content: "Zasady przetwarzania danych osobowych i publikacji zdjęć." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: `${brand.url}/polityka-prywatnosci` }],
   }),
   component: Privacy,
 });
@@ -19,7 +20,7 @@ function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <Link to="/" className="eyebrow">← Strona główna</Link>
-      <h1 className="mt-6 text-5xl">Polityka prywatności</h1>
+      <h1 className="mt-6 text-5xl">{seo.privacyTitle}</h1>
       <div className="gold-rule mt-5 w-16" aria-hidden />
       <div className="mt-10 space-y-8">
         {privacy.sections.map(([h, t]) => (

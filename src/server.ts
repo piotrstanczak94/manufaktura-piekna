@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { brand, contact, seo } from "./content/siteContent";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +47,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (new URL(request.url).pathname === "/llms.txt" && (request.method === "GET" || request.method === "HEAD")) {
+      const summary = [
+        `# ${brand.name}`,
+        "",
+        `> ${seo.description}`,
+        "",
+        `- [${brand.tagline}](${brand.url}/#uslugi)`,
+        `- [${contact.email}](${brand.url}/#kontakt)`,
+        `- [${seo.privacyTitle}](${brand.url}/polityka-prywatnosci)`,
+        "",
+      ].join("\n");
+      return new Response(request.method === "HEAD" ? null : summary, {
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

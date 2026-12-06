@@ -5,23 +5,46 @@ import { Portfolio } from "@/components/site/Portfolio";
 import { Booking } from "@/components/site/Booking";
 import { Contact, Footer } from "@/components/site/Contact";
 import { OnlineBookingSection, PricingSection } from "@/components/site/Later";
-import { SHOW_BOOKING, SHOW_PRICING, brand, contact } from "@/content/siteContent";
+import { SHOW_BOOKING, SHOW_PRICING, brand, contact, seo, services } from "@/content/siteContent";
 
-const title = "Modelki do stylizacji paznokci i rzęs – Poznań | Manufaktura spojrzenia i gestu";
-const description =
-  "Szukam modelek: stylizacja paznokci Poznań (hybryda, żel, przedłużanie) i przedłużanie rzęs Poznań. Ciepła atmosfera, symboliczna opłata za materiały.";
+const { title, description } = seo;
+const businessId = `${brand.url}/#firma`;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "HealthAndBeautyBusiness",
-  name: brand.name,
-  url: brand.url,
-  email: contact.email,
-  description,
-  areaServed: { "@type": "City", name: "Poznań" },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      url: brand.url,
+      name: brand.name,
+      inLanguage: "pl",
+      publisher: { "@id": businessId },
+    },
+    {
+      "@type": "HealthAndBeautyBusiness",
+      "@id": businessId,
+      name: brand.name,
+      url: brand.url,
+      email: contact.email,
+      description,
+      image: new URL(brand.logo, brand.url).href,
+      areaServed: { "@type": "City", name: brand.city },
+      sameAs: contact.socialLinks.map(({ url }) => url),
+    },
+    ...services.flatMap(({ key, items }) => items.map((name) => ({
+      "@type": "Service",
+      name,
+      url: `${brand.url}/#uslugi-${key}`,
+      areaServed: { "@type": "City", name: brand.city },
+      provider: { "@id": businessId },
+    }))),
+  ],
 };
 
 export const Route = createFileRoute("/")({
+  headers: () => ({
+    Link: '</sitemap.xml>; rel="sitemap", </llms.txt>; rel="alternate"; type="text/plain"',
+  }),
   head: () => ({
     meta: [
       { title },
@@ -31,7 +54,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: brand.url }],
+    links: [
+      { rel: "canonical", href: brand.url },
+      { rel: "preload", as: "image", href: brand.logo, media: "(min-width: 48rem)" },
+    ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: Index,
