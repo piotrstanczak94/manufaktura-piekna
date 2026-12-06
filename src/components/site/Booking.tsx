@@ -1,6 +1,6 @@
 // Wolne terminy + formularz zgłoszenia modelki. To NIE jest automatyczna rezerwacja:
 // zgłoszenie dostaje status "oczekuje", stylistka potwierdza je ręcznie.
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { bookingEmailLabel, bookingFeedback, serviceOptions } from "@/content/siteContent";
+import { bookingEligibility, bookingIntro, bookingEmailLabel, bookingFeedback, contact, serviceOptions, visitLocation } from "@/content/siteContent";
 import { submitBooking } from "@/lib/forms.functions";
 import { cn } from "@/lib/utils";
 import { Reveal, Section, SectionHeading } from "./primitives";
@@ -61,7 +61,7 @@ export function Booking() {
       <SectionHeading
         eyebrow="Zgłoszenie"
         title="Wolne terminy"
-        intro="Wystarczy wybrać dzień i godzinę, a potem wypełnić krótki formularz. Każde zgłoszenie potwierdzam osobiście."
+        intro={bookingIntro}
       />
       {receipt ? (
         <ThankYou receipt={receipt} onAgain={() => { setReceipt(null); setSlot(null); refetch(); }} />
@@ -83,7 +83,7 @@ export function Booking() {
             ) : days.length === 0 ? (
               <div className="mt-6 space-y-4">
                 <p className="text-muted-foreground">{bookingFeedback.noSlots}</p>
-                <Button asChild variant="outline"><a href="#formularz-kontaktowy">{bookingFeedback.ask}</a></Button>
+                <Button asChild variant="outline"><a href={`mailto:${contact.email}?subject=${encodeURIComponent(bookingFeedback.emailSubject)}`}>{bookingFeedback.ask}</a></Button>
               </div>
             ) : (
               <>
@@ -139,8 +139,15 @@ export function Booking() {
 }
 
 function ThankYou({ receipt, onAgain }: { receipt: Submission; onAgain: () => void }) {
+  const confirmation = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    confirmation.current?.focus({ preventScroll: true });
+    confirmation.current?.scrollIntoView?.({ block: "start" });
+  }, []);
+
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-10 text-center" role="status">
+    <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-10 text-center" role="status">
       <h3 className="text-4xl">{bookingFeedback.received}</h3>
       <div className="gold-rule mx-auto mt-5 w-16" aria-hidden />
       <p className="mt-6 text-muted-foreground">
@@ -155,11 +162,13 @@ function ThankYou({ receipt, onAgain }: { receipt: Submission; onAgain: () => vo
 
 function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submission) => void }) {
   const send = useServerFn(submitBooking);
+  const [location, setLocation] = useState<"studio" | "mobile" | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!location) return setError(visitLocation.label);
     const f = new FormData(e.currentTarget);
     const email = String(f.get("email") ?? "").trim();
     const service = String(f.get("service") ?? "");
@@ -171,10 +180,12 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
           slotId: slot.id,
           name: String(f.get("name") ?? ""),
           phone: String(f.get("phone") ?? ""),
+          location,
+          area: location === "mobile" ? String(f.get("area") ?? "").trim() : undefined,
           email,
           service,
           message: String(f.get("message") ?? ""),
-          consentRodo: f.get("rodo") === "on",
+          adult: f.get("adult") === "on",
           consentPhotos: f.get("photos") === "on",
           website: String(f.get("website") ?? ""),
         },
@@ -212,15 +223,29 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
           {serviceOptions.map((s) => <option key={s}>{s}</option>)}
         </select>
       </Field>
+      <fieldset className="space-y-2">
+        <legend className="mb-1 text-sm font-medium">{visitLocation.label}</legend>
+        {(["studio", "mobile"] as const).map((value) => (
+          <label key={value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-input px-3">
+            <input type="radio" name="location" value={value} required checked={location === value} onChange={() => setLocation(value)} />
+            {visitLocation[value]}
+          </label>
+        ))}
+      </fieldset>
+      {location === "mobile" && (
+        <Field id="b-area" label={visitLocation.area}>
+          <Input id="b-area" name="area" required maxLength={100} pattern={".*\\S.*"} list="b-areas" aria-describedby="b-area-hint" />
+          <datalist id="b-areas">{visitLocation.suggestions.map((area) => <option key={area} value={area} />)}</datalist>
+          <p id="b-area-hint" className="text-sm text-muted-foreground">{visitLocation.hint}</p>
+        </Field>
+      )}
       <Field id="b-msg" label="Wiadomość (opcjonalnie)"><Textarea id="b-msg" name="message" maxLength={1000} rows={3} /></Field>
-      <Consent name="rodo">
-        Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu w sprawie zgłoszenia, zgodnie z{" "}
-        <Link to="/polityka-prywatnosci" className="underline underline-offset-2">polityką prywatności</Link>. *
-      </Consent>
-      <Consent name="photos">
-        Wyrażam zgodę na wykonanie i publikację zdjęć moich paznokci/rzęs w portfolio i mediach społecznościowych marki
-        (szczegóły w <Link to="/polityka-prywatnosci" className="underline underline-offset-2">polityce prywatności</Link>). *
-      </Consent>
+      <p className="text-sm text-muted-foreground">
+        {bookingEligibility.privacyNotice}{" "}
+        <Link to="/polityka-prywatnosci" className="underline underline-offset-2">polityce prywatności</Link>.
+      </p>
+      <Consent name="adult">{bookingEligibility.adult}</Consent>
+      <Consent name="photos" required={false}>{bookingEligibility.photos}</Consent>
       {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
       <Button type="submit" size="lg" className="w-full rounded-full" disabled={pending}>
         {pending && <Loader2 className="animate-spin" />} Zgłoś udział
@@ -238,10 +263,10 @@ export function Field({ id, label, children }: { id: string; label: string; chil
   );
 }
 
-export function Consent({ name, children }: { name: string; children: React.ReactNode }) {
+export function Consent({ name, children, required = true }: { name: string; children: React.ReactNode; required?: boolean }) {
   return (
     <label className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-      <input type="checkbox" name={name} required className="mt-1 size-4 shrink-0 accent-[var(--foreground)]" />
+      <input type="checkbox" name={name} required={required} className="mt-1 size-4 shrink-0 accent-[var(--foreground)]" />
       <span>{children}</span>
     </label>
   );

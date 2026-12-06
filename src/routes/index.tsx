@@ -5,7 +5,7 @@ import { Portfolio } from "@/components/site/Portfolio";
 import { Booking } from "@/components/site/Booking";
 import { Contact, Footer } from "@/components/site/Contact";
 import { OnlineBookingSection, PricingSection } from "@/components/site/Later";
-import { SHOW_BOOKING, SHOW_PRICING, brand } from "@/content/siteContent";
+import { SHOW_BOOKING, SHOW_PRICING, brand, contact } from "@/content/siteContent";
 
 const title = "Modelki do stylizacji paznokci i rzęs – Poznań | Manufaktura spojrzenia i gestu";
 const description =
@@ -16,6 +16,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",
   name: brand.name,
+  url: brand.url,
+  email: contact.email,
   description,
   areaServed: { "@type": "City", name: "Poznań" },
 };
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: brand.url }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: Index,
@@ -44,13 +47,13 @@ function Index() {
       <Header />
       <main id="main">
         <Hero />
+        <About />
+        <Certificates />
+        <Services />
+        {SHOW_PRICING && <PricingSection />}
+        <Portfolio />
         <HowItWorks />
         <Rules />
-        <Services />
-        <Portfolio />
-        <Certificates />
-        <About />
-        {SHOW_PRICING && <PricingSection />}
         {SHOW_BOOKING ? <OnlineBookingSection /> : <Booking />}
         <Faq />
         <Contact />

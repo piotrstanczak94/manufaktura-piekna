@@ -12,8 +12,7 @@ export function Hero() {
     <section id="top" className="px-5 pb-20 pt-10 sm:pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
         <Reveal className="text-center md:text-left">
-          <p className="eyebrow">{brand.city} · {hero.fee}</p>
-          <h1 className="mt-4 text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground md:mx-0 mx-auto">{hero.subtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
             <Button asChild size="lg" className="rounded-full px-8">

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 export const notifyVisitDecision = createServerFn({ method: "POST" })
-  .inputValidator((input) => z.object({
+  .validator((input) => z.object({
     bookingId: z.string().uuid(),
     token: z.string().min(1),
     status: z.enum(["potwierdzone", "odrzucone"]),

@@ -11,25 +11,54 @@ export const SHOW_PRICING = false;
 export const SHOW_BOOKING = false;
 
 export const brand = {
-  name: "Manufaktura spojrzenia i gestu",
+  name: "Manufaktura Spojrzenia i Gestu",
   tagline: "Stylizacja rzęs i paznokci",
   city: "Poznań",
+  url: "https://spojrzenie-i-gest.pl",
   logo: "/images/logo.webp",
 };
 
-// TODO: uzupełnić prawdziwe dane kontaktowe
 export const contact = {
-  areaText: "W domowym studiu oraz z dojazdem do klientek na terenie Poznania",
-  // TODO: adres studia – NIE wyświetlany publicznie na razie
-  // address: "ul. ..., Poznań",
+  email: "kontakt@spojrzenie-i-gest.pl",
+  title: "Masz pytanie?",
+  intro: "Napisz do mnie, jeśli chcesz zapytać o usługę, dojazd lub dostępność.",
+  socialLinks: [
+    { label: "Instagram", url: "https://www.instagram.com/mstanczak06/" },
+    { label: "Facebook", url: "https://www.facebook.com/share/1J4sUbpftQ/?mibextid=wwXIfr" },
+  ],
+};
+
+export const newBookingMessage = {
+  subject: "Nowe zgłoszenie wizyty do rozpatrzenia",
+  text: `Wpłynęło nowe zgłoszenie wizyty. Otwórz zakładkę „Zgłoszenia” w panelu stylistki, aby je potwierdzić lub odrzucić.\n\n${brand.url}/admin`,
+};
+
+export const bookingEligibility = {
+  privacyNotice: "Dane wykorzystam do rozpatrzenia zgłoszenia i obsługi wizyty. Szczegóły znajdziesz w",
+  adult: "Potwierdzam, że mam ukończone 18 lat. *",
+  photos: "Zgadzam się na wykonanie zdjęć moich paznokci lub rzęs bez pokazywania twarzy i ich publikację na Instagramie, Facebooku lub w portfolio na stronie. Zgoda jest dobrowolna.",
+};
+
+export const privacy = {
+  sections: [
+    ["Administrator danych", "Polityka dotyczy strony spojrzenie-i-gest.pl i naboru modelek marki Manufaktura spojrzenia i gestu. Administratorką danych jest Marta Stańczak. Adres do korespondencji: Osiedle Stefana Batorego 17/40, 60-687 Poznań."],
+    ["Zgłoszenie na wizytę", "Do rozpatrzenia zgłoszenia i kontaktu w sprawie wizyty przetwarzamy imię, telefon, e-mail, wybraną usługę, termin i miejsce wizyty. Przy dojeździe potrzebujemy również dzielnicy lub miejscowości. Dodatkową wiadomość możesz zostawić opcjonalnie. Bez wymaganych danych formularz nie przyjmie zgłoszenia. Podstawą jest podjęcie działań na Twoją prośbę przed umówieniem wizyty, a po jej umówieniu realizacja usługi (art. 6 ust. 1 lit. b RODO). Decyzję podejmuje stylistka, a system automatycznie wysyła ją e-mailem."],
+    ["Kontakt e-mail", "Gdy piszesz na firmową skrzynkę, otrzymujemy Twój adres e-mail, treść wiadomości i dane, które w niej podasz. Używamy ich do odpowiedzi i prowadzenia korespondencji. Podstawą jest uzasadniony interes administratorki polegający na odpowiadaniu na zapytania (art. 6 ust. 1 lit. f RODO)."],
+    ["Zdjęcia prac", "Formularz zawiera osobną zgodę na wykonanie i publikację zdjęć prac w portfolio i mediach społecznościowych marki (art. 6 ust. 1 lit. a RODO). Zgoda jest dobrowolna, a jej brak nie wpływa na udział w naborze. Zdjęcia bez twarzy mogą pojawić się na Instagramie, Facebooku i w portfolio na stronie. Zgodę możesz wycofać, pisząc na adres podany poniżej. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania."],
+    ["Okres przechowywania", "Dane zgłoszenia usuwamy po zakończeniu wizyty albo po zamknięciu sprawy, jeśli wizyta się nie odbędzie. Korespondencję usuwamy po załatwieniu sprawy. Dane niezbędne do wykonania obowiązku prawnego przechowujemy przez okres wymagany przepisami. Zdjęcia pozostają opublikowane do wycofania zgody albo do wcześniejszego usunięcia przez administratorkę. W okresie publikacji przechowujemy informacje potrzebne do wykazania zgody oddzielnie od zgłoszenia."],
+    ["Dostawcy i przekazywanie danych", "Stronę i pocztę obsługuje Hostinger. Główna baza zgłoszeń w Supabase jest w regionie West EU (Irlandia). Zdjęcia publikowane na Instagramie lub Facebooku trafiają do Meta i są dostępne dla odbiorców tych usług. Dostawcy mogą przetwarzać dane poza EOG. Informacje o stosowanych zabezpieczeniach, w tym standardowych klauzulach umownych, można uzyskać u administratorki."],
+    ["Dane techniczne", "Strona pobiera czcionki z Google Fonts. Przy tym połączeniu przeglądarka przekazuje Google m.in. adres IP. Panel stylistki zapisuje sesję logowania w pamięci przeglądarki. Kod strony nie zawiera narzędzi analitycznych ani reklamowych."],
+    ["Twoje prawa", "W zależności od podstawy przetwarzania możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub przeniesienia, wnieść sprzeciw oraz wycofać zgodę. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych."],
+  ],
+  contactTitle: "Kontakt w sprawie danych",
 };
 
 export const nav = [
-  { id: "jak-to-dziala", label: "Jak to działa" },
-  { id: "zasady", label: "Zasady" },
+  { id: "o-mnie", label: "O mnie" },
   { id: "uslugi", label: "Usługi" },
   { id: "portfolio", label: "Portfolio" },
-  { id: "o-mnie", label: "O mnie" },
+  { id: "jak-to-dziala", label: "Jak to działa" },
+  { id: "zasady", label: "Zasady" },
   { id: "terminy", label: "Terminy" },
   { id: "faq", label: "FAQ" },
   { id: "kontakt", label: "Kontakt" },
@@ -38,22 +67,34 @@ export const nav = [
 export const hero = {
   title: "Szukam modelek do stylizacji paznokci i rzęs",
   subtitle:
-    "Profesjonalna stylizacja w ciepłej, kameralnej atmosferze w Poznaniu. Każdą wizytę traktuję indywidualnie – z uważnością, spokojem i dbałością o detal.",
-  fee: "50–80 zł za materiały",
+    "Zapraszam do mojego domowego studia w Poznaniu. Dojeżdżam też do klientek w Poznaniu i okolicach.",
   primaryCta: "Sprawdź wolne terminy",
   secondaryCta: "Zobacz prace",
 };
 
 export const steps = [
-  { title: "Wybór terminu i usługi", text: "Wystarczy wybrać wolny termin w kalendarzu i wypełnić krótki formularz." },
-  { title: "Potwierdzenie wizyty", text: "Po rozpatrzeniu zgłoszenia wyślę decyzję na adres e-mail podany w formularzu." },
-  { title: "Stylizacja i zdjęcia", text: "Spokojna wizyta, efekt dopasowany do dłoni lub oka i kilka zdjęć do portfolio." },
+  {
+    title: "Wybór terminu i usługi",
+    text: "Wystarczy wybrać wolny termin w kalendarzu i wypełnić krótki formularz.",
+  },
+  {
+    title: "Potwierdzenie wizyty",
+    text: "Po rozpatrzeniu zgłoszenia wyślę decyzję na adres e-mail podany w formularzu.",
+  },
+  {
+    title: "Stylizacja i zdjęcia",
+    text: "Spokojna wizyta i efekt dopasowany do dłoni lub oka. Zdjęcia wykonuję za Twoją zgodą.",
+  },
 ];
+
+const materialFee = "50–80 zł";
+
+export const bookingIntro = `Opłata za materiały wynosi ${materialFee}, zależnie od wybranej usługi. Po wybraniu terminu i wysłaniu zgłoszenia otrzymasz decyzję e-mailem.`;
 
 export const rules = [
   {
     title: "Symboliczna opłata za materiały",
-    text: "50–80 zł od osoby. Finalna kwota zależy od wybranej usługi i zostanie podana przed wizytą.",
+    text: `${materialFee} od osoby. Dokładną kwotę podam przed wizytą.`,
   },
   {
     title: "Brak wymagań wobec modelek",
@@ -61,7 +102,7 @@ export const rules = [
   },
   {
     title: "Zgoda na zdjęcia",
-    text: "Warunkiem współpracy jest zgoda na wykonanie i publikację zdjęć paznokci lub rzęs (bez twarzy, jeśli to ważne – wystarczy powiedzieć).",
+    text: "Nabór jest dla pełnoletnich. Zgoda na wykonanie i publikację zdjęć jest dobrowolna.",
   },
 ];
 
@@ -81,18 +122,38 @@ export const services = [
 ];
 
 // Lista usług w formularzu zgłoszenia
+export const visitLocation = {
+  label: "Miejsce wizyty *",
+  studio: "U stylistki w domowym studiu",
+  mobile: "Z dojazdem do klientki",
+  area: "Dzielnica Poznania lub pobliska miejscowość *",
+  suggestions: [
+    "Jeżyce",
+    "Grunwald",
+    "Wilda",
+    "Winogrady",
+    "Rataje",
+    "Piątkowo",
+    "Luboń",
+    "Suchy Las",
+  ],
+  hint: "Wybierz podpowiedź lub wpisz własną nazwę, np. Jeżyce, Luboń lub Suchy Las.",
+};
+
 export const bookingEmailLabel = "E-mail *";
 
 export const serviceOptions = [
   "Manicure hybrydowy",
-  "Stylizacja żelowa",
+  "Manicure japoński",
+  "Manicure żelowy",
   "Przedłużanie paznokci",
   "Przedłużanie rzęs",
 ];
 
 export const bookingFeedback = {
   noSlots: "Aktualnie brak wolnych terminów.",
-  ask: "Zapytaj o kolejny termin",
+  ask: "Zapytaj e-mailem o kolejny termin",
+  emailSubject: "Pytanie o wolne terminy",
   received: "Dziękuję za zgłoszenie!",
   pending: "Zgłoszenie czeka na decyzję stylistki.",
   emailNotice: "Decyzję o przyjęciu wizyty wyślę na adres",
@@ -100,18 +161,42 @@ export const bookingFeedback = {
 
 export type PortfolioItem = { src: string; alt: string; caption: string };
 export const portfolio: PortfolioItem[] = [
-  { src: "/images/manicure-japonski.webp", alt: "Paznokcie modelki – manicure japoński", caption: "Manicure japoński" },
+  { src: "/images/manicure-japonski-po.webp", alt: "Naturalne paznokcie z połyskiem po manicure japońskim", caption: "Manicure japoński" },
+  { src: "/images/manicure-hybrydowy-po.webp", alt: "Jasna stylizacja hybrydowa z drobinkami", caption: "Manicure hybrydowy" },
+  { src: "/images/przedluzanie-zelowe-po.webp", alt: "Przedłużone paznokcie w odcieniu pudrowego różu", caption: "Przedłużanie żelowe" },
+  { src: "/images/pedicure-po.webp", alt: "Paznokcie stóp po pedicure w jasnym odcieniu różu", caption: "Pedicure" },
+  { src: "/images/rzesy-1-po.webp", alt: "Ciemne, podkręcone rzęsy po aplikacji", caption: "Stylizacja rzęs – pierwsza praca" },
+  { src: "/images/rzesy-2-po.webp", alt: "Linia rzęs po aplikacji na obu powiekach", caption: "Stylizacja rzęs – druga praca" },
+  { src: "/images/rzesy-2-po-drugie-ujecie.webp", alt: "Drugie ujęcie tej samej stylizacji w innym świetle", caption: "Stylizacja rzęs – dodatkowe ujęcie" },
 ];
 
 export const beforeAfter = [
   { before: "/images/manicure-japonski-przed.webp", after: "/images/manicure-japonski-po.webp", caption: "Manicure japoński – przed i po" },
+  { before: "/images/manicure-hybrydowy-przed.webp", after: "/images/manicure-hybrydowy-po.webp", caption: "Manicure hybrydowy – przed i po" },
+  { before: "/images/przedluzanie-zelowe-przed.webp", after: "/images/przedluzanie-zelowe-po.webp", caption: "Przedłużanie żelowe – przed i po" },
+  { before: "/images/pedicure-przed.webp", after: "/images/pedicure-po.webp", caption: "Pedicure – przed i po" },
+  { before: "/images/rzesy-1-przed.webp", after: "/images/rzesy-1-po.webp", caption: "Pierwsza stylizacja rzęs – przed i po", ratio: "884 / 344" },
+  { before: "/images/rzesy-2-przed.webp", after: "/images/rzesy-2-po.webp", caption: "Druga stylizacja rzęs – przed i po", ratio: "4 / 1" },
 ];
 
-export const certificates: { src: string; course: string; organizer: string; year: string }[] = [];
+export const nailArtSamples: PortfolioItem = {
+  src: "/images/wzornik-zdobien.webp",
+  alt: "Wachlarz wzorników z ręcznie malowanymi motywami roślinnymi, kokardkami i świątecznymi zdobieniami",
+  caption: "Wzory malowane na paznokciach",
+};
+
+export const certificates: {
+  src: string;
+  course: string;
+  organizer: string;
+  year: string;
+}[] = [];
 
 export const about = {
   title: "Cześć, jestem Marta",
-  paragraphs: ["W Poznaniu buduję portfolio stylizacji paznokci i rzęs. Zapraszam modelki do domowego studia lub umawiam się na wizytę z dojazdem. Przed stylizacją ustalamy wspólnie efekt, a po wizycie fotografuję swoją pracę."],
+  paragraphs: [
+    "Buduję portfolio stylizacji paznokci i rzęs. Zapraszam modelki do domowego studia lub umawiania się na wizytę z dojazdem. Przed stylizacją ustalamy wspólnie efekt, a po wizycie fotografuję swoją pracę.",
+  ],
 };
 
 export const faq = [
@@ -125,7 +210,7 @@ export const faq = [
   },
   {
     q: "Gdzie odbywa się stylizacja?",
-    a: "W domowym studiu w Poznaniu lub z dojazdem na terenie Poznania. Dokładny adres przekazuję przy potwierdzeniu wizyty.",
+    a: "W domowym studiu w Poznaniu lub z dojazdem w Poznaniu i okolicach. Dokładny adres przekazuję przy potwierdzeniu wizyty.",
   },
   {
     q: "Co jeśli trzeba odwołać termin?",
@@ -133,11 +218,11 @@ export const faq = [
   },
   {
     q: "Czy zdjęcia są publikowane?",
-    a: "Tak – zdjęcia paznokci lub rzęs trafiają do portfolio oraz mediów społecznościowych marki. Twarz nie musi być widoczna.",
+    a: "Za Twoją zgodą zdjęcia paznokci lub rzęs bez twarzy mogą trafić na Instagram, Facebook lub do portfolio na stronie.",
   },
   {
     q: "Czy można zrezygnować ze zdjęć do portfolio?",
-    a: "Zgoda na zdjęcia jest warunkiem współpracy modelkowej, bo właśnie z nich powstaje portfolio. Zgodę można później wycofać – usunę wtedy opublikowane zdjęcia.",
+    a: "Tak. Możesz zgłosić się bez zgody na zdjęcia. Jeśli zmienisz zdanie po jej udzieleniu, napisz na firmowy adres e-mail.",
   },
 ];
 
@@ -150,11 +235,16 @@ export const pricing = [
 
 export type VisitDecision = "potwierdzone" | "odrzucone";
 
-export function visitDecisionMessage(service: string, when: string, status: VisitDecision) {
-  if (status === "odrzucone") return {
-    subject: `Odmowa rezerwacji · ${service} · ${when}`,
-    text: `Dzień dobry!\n\nNiestety nie mogę przyjąć wizyty w poniższym terminie. Przepraszam za tę sytuację i za niedogodności związane ze zmianą planów.\n\nUsługa: ${service}\nTermin: ${when}\n\nJeśli odpowiadałby inny termin, proszę o odpowiedź na tę wiadomość.\n\nPozdrawiam serdecznie,\nMarta\n${brand.name}`,
-  };
+export function visitDecisionMessage(
+  service: string,
+  when: string,
+  status: VisitDecision,
+) {
+  if (status === "odrzucone")
+    return {
+      subject: `Odmowa rezerwacji · ${service} · ${when}`,
+      text: `Dzień dobry!\n\nNiestety nie mogę przyjąć wizyty w poniższym terminie. Przepraszam za tę sytuację i za niedogodności związane ze zmianą planów.\n\nUsługa: ${service}\nTermin: ${when}\n\nJeśli odpowiadałby inny termin, proszę o odpowiedź na tę wiadomość.\n\nPozdrawiam serdecznie,\nMarta\n${brand.name}`,
+    };
   return {
     subject: `Potwierdzenie wizyty · ${service} · ${when}`,
     text: `Dzień dobry!\n\nPotwierdzam wizytę.\n\nUsługa: ${service}\nTermin: ${when}\n\nGdyby trzeba było zmienić termin, wystarczy odpowiedzieć na tę wiadomość.\n\nDo zobaczenia!\nMarta\n${brand.name}`,

@@ -34,7 +34,7 @@ it("shows a retry on failure and shows no availability only after a successful e
     fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
     expect(await screen.findByText(/Aktualnie brak wolnych terminów/)).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Zapytaj o kolejny termin" })).toHaveAttribute("href", "#formularz-kontaktowy");
+    expect(screen.getByRole("link", { name: "Zapytaj e-mailem o kolejny termin" })).toHaveAttribute("href", "mailto:kontakt@spojrzenie-i-gest.pl?subject=Pytanie%20o%20wolne%20terminy");
     expect(screen.queryByLabelText("E-mail *")).toBeNull();
     expect(fetchSlots).toHaveBeenCalledTimes(2);
   } finally {
@@ -54,9 +54,29 @@ it("reveals the form after choosing a time and summarizes the submitted request"
     fireEvent.click(time.querySelector("button")!);
     fireEvent.change(screen.getByLabelText("E-mail *"), { target: { value: "modelka@example.com" } });
     fireEvent.change(screen.getByLabelText("Usługa *"), { target: { value: "Manicure hybrydowy" } });
+    const studio = screen.getByRole("radio", { name: /U stylistki/ });
+    const mobile = screen.getByRole("radio", { name: /Z dojazdem/ });
+    expect(studio).toBeRequired();
+    expect(studio).not.toBeChecked();
+    fireEvent.click(mobile);
+    const area = screen.getByRole("combobox", { name: /Dzielnica/ });
+    expect(area).toBeRequired();
+    expect(area).toBeInvalid();
+    fireEvent.change(area, { target: { value: "Suchy Las" } });
+    fireEvent.click(studio);
+    expect(screen.queryByLabelText(/Dzielnica/)).toBeNull();
+    fireEvent.click(mobile);
+    fireEvent.change(screen.getByLabelText(/Dzielnica/), { target: { value: "Suchy Las" } });
+    const adult = screen.getByRole("checkbox", { name: /18 lat/ });
+    const photos = screen.getByRole("checkbox", { name: /wykonanie zdjęć/ });
+    expect(adult).toBeRequired();
+    expect(photos).not.toBeRequired();
+    fireEvent.click(adult);
     fireEvent.submit(screen.getByLabelText("Usługa *").closest("form")!);
     const receipt = await screen.findByRole("status");
+    expect(receipt).toHaveFocus();
     expect(receipt).toHaveTextContent("Manicure hybrydowy");
+    expect(send).toHaveBeenCalledWith({ data: expect.objectContaining({ location: "mobile", area: "Suchy Las", adult: true, consentPhotos: false }) });
     expect(receipt).toHaveTextContent("17:00");
     expect(receipt).toHaveTextContent("modelka@example.com");
   } finally {

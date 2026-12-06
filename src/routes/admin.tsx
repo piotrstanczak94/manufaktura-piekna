@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { pl } from "date-fns/locale";
 import { Trash2 } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
+import { visitLocation } from "@/content/siteContent";
 import { notifyVisitDecision } from "@/lib/confirm.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -124,6 +125,21 @@ function Dashboard() {
     }
   }
 
+  async function removeClosedBooking(id: string, status: (typeof statuses)[number], consentPhotos: boolean) {
+    const photoReminder = consentPhotos
+      ? "\n\nJeśli zdjęcia są publikowane, najpierw zachowaj oddzielnie zapis zgody powiązany z tymi zdjęciami."
+      : "";
+    if (!window.confirm("Usuń dane zakończonego zgłoszenia? Tej operacji nie można cofnąć." + photoReminder)) return;
+
+    setStatusError(null);
+    const { data, error } = await supabase.from("booking_requests").delete()
+      .eq("id", id).eq("status", status)
+      .or("confirmation_email_status.is.null,confirmation_email_status.neq.sending")
+      .select("id").maybeSingle();
+    if (error || !data) setStatusError("Nie udało się usunąć zgłoszenia. Sprawdź jego aktualny status.");
+    await refresh();
+  }
+
   async function addSlot(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -157,6 +173,8 @@ function Dashboard() {
                   {b.slot_starts_at ? fmt(b.slot_starts_at) : "—"} · tel. <a className="underline" href={`tel:${b.phone}`}>{b.phone}</a>
                   {b.email && <> · {b.email}</>}
                 </p>
+                {b.visit_location && <p className="mt-1 break-words text-sm">{visitLocation[b.visit_location]}{b.travel_area && ` · ${b.travel_area}`}</p>}
+                <p className="mt-1 text-sm">{b.consent_photos ? "Zgoda na zdjęcia zaznaczona" : "Bez zgody na zdjęcia"}</p>
                 {b.message && <p className="mt-2 text-sm">{b.message}</p>}
               </div>
               {b.status !== "oczekuje" && b.confirmation_email_status === "failed" && (
@@ -184,6 +202,14 @@ function Dashboard() {
               >
                 {statuses.map((s) => <option key={s}>{s}</option>)}
               </select>
+              {b.confirmation_email_status !== "sending" && (
+                b.status === "odrzucone" ||
+                (b.slot_starts_at && new Date(b.slot_starts_at).getTime() < Date.now())
+              ) && (
+                <Button type="button" variant="outline" onClick={() => removeClosedBooking(b.id, b.status, b.consent_photos)}>
+                  Usuń dane zgłoszenia
+                </Button>
+              )}
             </div>
           </article>
         ))}

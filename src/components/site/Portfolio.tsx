@@ -2,21 +2,21 @@
 import { useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { beforeAfter, portfolio, type PortfolioItem } from "@/content/siteContent";
+import { beforeAfter, nailArtSamples, portfolio, type PortfolioItem } from "@/content/siteContent";
 import { Photo, Reveal, Section, SectionHeading } from "./primitives";
 
 function Grid({ items, onOpen }: { items: PortfolioItem[]; onOpen: (i: PortfolioItem) => void }) {
   return (
-    <ul className="mx-auto grid max-w-sm gap-4">
+    <ul className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((it) => (
         <li key={it.caption}>
           <button
             type="button"
             onClick={() => onOpen(it)}
-            className="block aspect-square w-full overflow-hidden rounded-2xl border border-border transition-transform hover:-translate-y-1"
+            className="block bg-card aspect-[2/1] w-full overflow-hidden rounded-2xl border border-border transition-transform hover:-translate-y-1"
             aria-label={`Powiększ: ${it.caption}`}
           >
-            <Photo src={it.src} alt={it.alt} label={it.caption} />
+            <Photo src={it.src} alt={it.alt} label={it.caption} className="object-contain" />
           </button>
         </li>
       ))}
@@ -25,11 +25,11 @@ function Grid({ items, onOpen }: { items: PortfolioItem[]; onOpen: (i: Portfolio
 }
 
 /** Suwak przed/po – sterowany zwykłym polem range (obsługa klawiatury). */
-function BeforeAfter({ before, after, caption }: { before?: string | undefined; after?: string | undefined; caption: string }) {
+function BeforeAfter({ before, after, caption, ratio = "2 / 1" }: { before?: string | undefined; after?: string | undefined; caption: string; ratio?: string | undefined }) {
   const [pos, setPos] = useState(50);
   return (
     <figure>
-      <div className="relative aspect-[2/1] focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-foreground overflow-hidden rounded-2xl border border-border">
+      <div style={{ aspectRatio: ratio }} className="relative focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-foreground overflow-hidden rounded-2xl border border-border">
         <Photo src={after} alt={`${caption} – po`} label="Zdjęcie PO" />
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <Photo src={before} alt={`${caption} – przed`} label="Zdjęcie PRZED" className="bg-muted" />
@@ -59,6 +59,12 @@ export function Portfolio() {
       <Reveal>
         <Grid items={portfolio} onOpen={setOpen} />
       </Reveal>
+      <div className="mx-auto mt-16 max-w-2xl">
+        <h3 className="mb-6 text-center text-3xl">{nailArtSamples.caption}</h3>
+        <button type="button" className="block w-full overflow-hidden rounded-2xl border border-border" onClick={() => setOpen(nailArtSamples)} aria-label={`Powiększ: ${nailArtSamples.caption}`}>
+          <img src={nailArtSamples.src} alt={nailArtSamples.alt} width={1238} height={916} loading="lazy" className="h-auto w-full" />
+        </button>
+      </div>
       <h3 className="mb-6 mt-16 text-center text-3xl">Przed i po</h3>
       <div className="mx-auto grid max-w-2xl gap-6">
         {beforeAfter.map((b) => <BeforeAfter key={b.caption} {...b} />)}
@@ -66,8 +72,8 @@ export function Portfolio() {
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-2xl">
           <DialogTitle className="font-display text-2xl">{open?.caption}</DialogTitle>
-          <div className="aspect-square max-h-[75vh] overflow-hidden rounded-xl">
-            {open && <Photo src={open.src} alt={open.alt} label={open.caption} />}
+          <div className="overflow-hidden rounded-xl">
+            {open && <img src={open.src} alt={open.alt} className="max-h-[75vh] w-full object-contain" />}
           </div>
         </DialogContent>
       </Dialog>

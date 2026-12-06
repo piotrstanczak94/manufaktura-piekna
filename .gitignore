@@ -13,6 +13,7 @@ build/
 !.env.example
 
 # logi
+/portfolio-originals/
 *.log
 npm-debug.log*
 

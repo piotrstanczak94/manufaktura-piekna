@@ -16,6 +16,8 @@ export type Database = {
     Tables: {
       booking_requests: {
         Row: {
+          visit_location: "studio" | "mobile" | null
+          travel_area: string | null
           confirmation_email_status: "sending" | "sent" | "failed" | null
           consent_photos: boolean
           consent_rodo: boolean
@@ -31,6 +33,8 @@ export type Database = {
           status: Database["public"]["Enums"]["booking_status"]
         }
         Insert: {
+          visit_location?: "studio" | "mobile" | null
+          travel_area?: string | null
           confirmation_email_status?: "sending" | "sent" | "failed" | null
           consent_photos: boolean
           consent_rodo: boolean
@@ -46,6 +50,8 @@ export type Database = {
           status?: Database["public"]["Enums"]["booking_status"]
         }
         Update: {
+          visit_location?: "studio" | "mobile" | null
+          travel_area?: string | null
           confirmation_email_status?: "sending" | "sent" | "failed" | null
           consent_photos?: boolean
           consent_rodo?: boolean
