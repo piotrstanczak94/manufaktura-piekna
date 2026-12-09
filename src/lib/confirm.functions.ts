@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const notifyVisitDecision = createServerFn({ method: "POST" })
   .validator((input) => z.object({
-    bookingId: z.string().uuid(),
+    bookingId: z.guid(),
     token: z.string().min(1),
     status: z.enum(["potwierdzone", "odrzucone"]),
     retry: z.boolean(),

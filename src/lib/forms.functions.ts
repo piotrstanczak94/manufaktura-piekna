@@ -5,7 +5,7 @@ import { bookingFeedback, serviceOptions } from "@/content/siteContent";
 const bookingSchema = z.object({
   location: z.enum(["studio", "mobile"]),
   area: z.string().trim().min(1).max(100).optional(),
-  slotId: z.string().uuid(),
+  slotId: z.guid(),
   name: z.string().trim().min(2).max(80),
   phone: z.string().trim().regex(/^[+\d\s()-]{9,20}$/),
   email: z.string().trim().email().max(120),

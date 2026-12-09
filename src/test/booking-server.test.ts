@@ -44,6 +44,12 @@ it("does not send an email when the shared database limit rejects the request", 
   expect(notify).not.toHaveBeenCalled();
 });
 
+it("accepts PostgreSQL UUIDs with a non-RFC variant", async () => {
+  const slotId = "30000000-0000-4000-0000-000000000001";
+  await expect(submitBooking({ data: { ...input, slotId } })).resolves.toEqual({ ok: true });
+  expect(rpc).toHaveBeenCalledWith("submit_booking", expect.objectContaining({ p_slot_id: slotId }));
+});
+
 it.each([{ service: "Nieobsługiwana usługa" }, { adult: false }, { location: "mobile", area: " " }, { website: "spam" }])(
   "rejects invalid data before booking or notification: %o",
   async (change) => {
