@@ -8,7 +8,6 @@ build/
 # zmienne środowiskowe (klucze API, hasła)
 .env
 .env.*
-!.env.example
 
 /portfolio-originals/
 *.log
@@ -24,8 +23,12 @@ Thumbs.db
 .vscode/
 .idea/
 
-supabase/.temp/
+# Lokalne pliki środowiska poprzedniej wersji
+/supabase/
+
 .tanstack/
 .wrangler/
 
 portfolio-originals/
+.dev.vars*
+.manufaktura.sqlite*

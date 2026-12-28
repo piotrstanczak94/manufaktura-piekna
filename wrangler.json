@@ -1,0 +1,62 @@
+{
+  "name": "manufaktura-spojrzenia-i-gestu",
+  "account_id": "e0f0a5d0374c2afa2efef46a5fc74510",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "spojrzenie-i-gest.pl",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.spojrzenie-i-gest.pl",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "manufaktura",
+      "database_id": "ee50cbf2-accc-4edd-bc2d-a204425a3b62"
+    }
+  ],
+  "vars": {
+    "ACCESS_TEAM": "aged-silence-b6f1",
+    "ACCESS_AUD": "4c31353b1692e076a05300a7c91ec58a64a1b594d7aab6aaf00061c4d165af59",
+    "BOOKING_ADMIN_URL": "https://spojrzenie-i-gest.pl/admin",
+    "BOOKING_MAIL_FROM": "mstanczak06@gmail.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHGYA0iOOfL1daPr"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "staging": {
+      "name": "manufaktura-spojrzenia-i-gestu-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [
+        {
+          "pattern": "test.spojrzenie-i-gest.pl",
+          "custom_domain": true
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "manufaktura-test",
+          "database_id": "90e5427f-e5bf-454e-824d-c00a282239de"
+        }
+      ],
+      "vars": {
+        "ACCESS_TEAM": "aged-silence-b6f1",
+        "ACCESS_AUD": "3464caa1c347fd7f229e4e34dccac46c7add5e8ff460b80af91a531a4a95459f",
+        "BOOKING_ADMIN_URL": "https://test.spojrzenie-i-gest.pl/admin",
+        "BOOKING_MAIL_FROM": "mstanczak06@gmail.com",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAHGVMpMarA8L1hNh"
+      }
+    }
+  }
+}

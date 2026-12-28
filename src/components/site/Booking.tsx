@@ -10,8 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { bookingEligibility, bookingIntro, bookingEmailLabel, bookingFeedback, contact, serviceOptions, visitLocation } from "@/content/siteContent";
-import { submitBooking } from "@/lib/forms.functions";
+import { freeSlots, getBookingVerification, submitBooking } from "@/lib/forms.functions";
 import { cn } from "@/lib/utils";
+import { BookingChallenge } from "./BookingChallenge";
 import { Reveal, Section, SectionHeading } from "./primitives";
 
 type Slot = { id: string; starts_at: string };
@@ -24,17 +25,7 @@ const formatVisit = (iso: string) => new Intl.DateTimeFormat("pl-PL", {
 export function Booking() {
   const { data: slots = [], isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: ["free-slots"],
-    queryFn: async () => {
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { data, error } = await supabase
-        .from("slots")
-        .select("id, starts_at")
-        .eq("is_booked", false)
-        .gt("starts_at", new Date().toISOString())
-        .order("starts_at");
-      if (error) throw error;
-      return data as Slot[];
-    },
+    queryFn: () => freeSlots(),
   });
 
   const days = useMemo(() => {
@@ -159,12 +150,22 @@ function ThankYou({ receipt, onAgain }: { receipt: Submission; onAgain: () => vo
 
 function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submission) => void }) {
   const send = useServerFn(submitBooking);
+  const verification = useQuery({
+    queryKey: ["booking-verification"],
+    queryFn: () => getBookingVerification(),
+  });
+  const siteKey = verification.data?.siteKey;
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [challengeVersion, setChallengeVersion] = useState(0);
+  const canSubmit = verification.data && !verification.isError &&
+    (!verification.data.required || Boolean(siteKey && turnstileToken));
   const [location, setLocation] = useState<"studio" | "mobile" | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending || !canSubmit) return;
     if (!location) return setError(visitLocation.label);
     const f = new FormData(e.currentTarget);
     const email = String(f.get("email") ?? "").trim();
@@ -185,10 +186,13 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
           adult: f.get("adult") === "on",
           consentPhotos: f.get("photos") === "on",
           website: String(f.get("website") ?? ""),
+          turnstileToken: turnstileToken ?? undefined,
         },
       });
       if (!result.ok) {
-        setError(bookingFeedback.rateLimited);
+        setError(result.reason === "verification"
+          ? bookingFeedback.verificationFailed
+          : bookingFeedback.rateLimited);
         return;
       }
       onDone({ email, service, startsAt: slot.starts_at });
@@ -196,6 +200,10 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
       const msg = err instanceof Error ? err.message : "";
       setError(msg.includes("termin") ? msg : "Nie udało się wysłać zgłoszenia. Proszę sprawdzić pola i spróbować ponownie.");
     } finally {
+      if (siteKey) {
+        setTurnstileToken(null);
+        setChallengeVersion((version) => version + 1);
+      }
       setPending(false);
     }
   }
@@ -246,8 +254,16 @@ function BookingForm({ slot, onDone }: { slot: Slot; onDone: (receipt: Submissio
       </p>
       <Consent name="adult">{bookingEligibility.adult}</Consent>
       <Consent name="photos" required={false}>{bookingEligibility.photos}</Consent>
+      {siteKey && <BookingChallenge key={challengeVersion} siteKey={siteKey} onToken={setTurnstileToken} />}
+      {verification.isPending && <p className="text-sm text-muted-foreground" aria-live="polite">{bookingFeedback.verificationLoading}</p>}
+      {(verification.isError || (verification.data?.required && !siteKey)) && (
+        <p className="text-sm text-destructive" role="alert">
+          {bookingFeedback.verificationUnavailable}{" "}
+          <a className="underline" href={`mailto:${contact.email}`}>{bookingFeedback.contactByEmail}</a>
+        </p>
+      )}
       {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
-      <Button type="submit" size="lg" className="w-full rounded-full" disabled={pending}>
+      <Button type="submit" size="lg" className="w-full rounded-full" disabled={pending || !canSubmit}>
         {pending && <Loader2 className="animate-spin" />} Zgłoś udział
       </Button>
     </form>
