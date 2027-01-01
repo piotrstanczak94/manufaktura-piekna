@@ -71,7 +71,12 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: brand.url },
-      { rel: "preload", as: "image", href: heroPhoto.src },
+      {
+        rel: "preload",
+        as: "image",
+        imageSrcSet: heroPhoto.srcSet,
+        imageSizes: heroPhoto.sizes,
+      },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(jsonLd) },

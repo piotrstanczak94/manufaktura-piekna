@@ -301,7 +301,18 @@ export const portfolio: [PortfolioItem, ...PortfolioItem[]] = [
     caption: "Stylizacja rzęs – dodatkowe ujęcie",
   },
 ];
-export const heroPhoto = portfolio[0];
+const heroImageLarge = "/images/hero-rzesy-paznokcie-1122.webp";
+
+export const heroPhoto = {
+  src: heroImageLarge,
+  srcSet: `/images/hero-rzesy-paznokcie-720.webp 720w, ${heroImageLarge} 1122w`,
+  // Match the width of .arch in home.css at each breakpoint.
+  sizes:
+    "(max-width: 700px) min(89vw, 450px), (max-width: 1120px) 41.4vw, min(39.1vw, 571px)",
+  width: 1122,
+  height: 1402,
+  alt: "Ilustracyjny portret modelki z przedłużonymi rzęsami i jasnoróżowym manicure",
+};
 
 export const beforeAfter = [
   {

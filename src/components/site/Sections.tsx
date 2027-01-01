@@ -69,9 +69,11 @@ export function Hero() {
         <div className="arch">
           <img
             src={heroPhoto.src}
+            srcSet={heroPhoto.srcSet}
+            sizes={heroPhoto.sizes}
             alt={heroPhoto.alt}
-            width={1052}
-            height={520}
+            width={heroPhoto.width}
+            height={heroPhoto.height}
             fetchPriority="high"
           />
         </div>
