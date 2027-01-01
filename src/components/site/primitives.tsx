@@ -2,7 +2,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -21,13 +29,26 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} data-visible={visible} className={cn("reveal", className)} style={{ transitionDelay: `${delay}ms` }}>
+    <div
+      ref={ref}
+      data-visible={visible}
+      className={cn("reveal", className)}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
       {children}
     </div>
   );
 }
 
-export function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}) {
   return (
     <Reveal className="mx-auto mb-12 max-w-2xl text-center">
       <p className="eyebrow">{eyebrow}</p>
@@ -38,7 +59,15 @@ export function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; tit
   );
 }
 
-export function Section({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
+export function Section({
+  id,
+  children,
+  className,
+}: {
+  id: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <section id={id} className={cn("px-5 py-20 sm:py-28", className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
@@ -46,15 +75,36 @@ export function Section({ id, children, className }: { id: string; children: Rea
   );
 }
 
-export function Photo({ src, alt, label, className }: { src?: string | undefined; alt: string; label: string; className?: string }) {
+export function Photo({
+  src,
+  alt,
+  label,
+  className,
+}: {
+  src?: string | undefined;
+  alt: string;
+  label: string;
+  className?: string;
+}) {
   if (src) {
-    return <img src={src} alt={alt} loading="lazy" decoding="async" className={cn("size-full object-cover", className)} />;
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={cn("size-full object-cover", className)}
+      />
+    );
   }
   return (
     <div
       role="img"
       aria-label={`${alt} (miejsce na zdjęcie)`}
-      className={cn("flex size-full flex-col items-center justify-center gap-2 bg-secondary p-4 text-center", className)}
+      className={cn(
+        "flex size-full flex-col items-center justify-center gap-2 bg-secondary p-4 text-center",
+        className,
+      )}
     >
       <ImageIcon className="size-6 text-gold-deep" aria-hidden />
       <span className="eyebrow !tracking-[0.2em]">Placeholder</span>

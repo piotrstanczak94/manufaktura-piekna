@@ -1,11 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
-import { About, Certificates, Faq, HowItWorks, Hero, Rules, Services } from "@/components/site/Sections";
+import {
+  Studio,
+  Certificates,
+  HowItWorks,
+  Hero,
+} from "@/components/site/Sections";
 import { Portfolio } from "@/components/site/Portfolio";
 import { Booking } from "@/components/site/Booking";
-import { Contact, Footer } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Contact";
 import { OnlineBookingSection, PricingSection } from "@/components/site/Later";
-import { SHOW_BOOKING, SHOW_PRICING, brand, contact, seo, services } from "@/content/siteContent";
+import {
+  SHOW_BOOKING,
+  SHOW_PRICING,
+  heroPhoto,
+  brand,
+  contact,
+  seo,
+  services,
+} from "@/content/siteContent";
 
 const { title, description } = seo;
 const businessId = `${brand.url}/#firma`;
@@ -31,13 +44,15 @@ const jsonLd = {
       areaServed: { "@type": "City", name: brand.city },
       sameAs: contact.socialLinks.map(({ url }) => url),
     },
-    ...services.flatMap(({ key, items }) => items.map((name) => ({
-      "@type": "Service",
-      name,
-      url: `${brand.url}/#uslugi-${key}`,
-      areaServed: { "@type": "City", name: brand.city },
-      provider: { "@id": businessId },
-    }))),
+    ...services.flatMap(({ key, items }) =>
+      items.map((name) => ({
+        "@type": "Service",
+        name,
+        url: `${brand.url}/#uslugi-${key}`,
+        areaServed: { "@type": "City", name: brand.city },
+        provider: { "@id": businessId },
+      })),
+    ),
   ],
 };
 
@@ -56,34 +71,37 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: brand.url },
-      { rel: "preload", as: "image", href: brand.logo, media: "(min-width: 48rem)" },
+      { rel: "preload", as: "image", href: heroPhoto.src },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(jsonLd) },
+    ],
   }),
   component: Index,
 });
 
 function Index() {
   return (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+    <div className="manufaktura">
+      <a
+        href="#powitanie"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
         Przejdź do treści
       </a>
-      <Header />
-      <main id="main">
+      <div id="top">
+        <Header />
         <Hero />
-        <About />
+      </div>
+      <main id="main">
+        <Studio />
         <Certificates />
-        <Services />
         {SHOW_PRICING && <PricingSection />}
         <Portfolio />
         <HowItWorks />
-        <Rules />
         {SHOW_BOOKING ? <OnlineBookingSection /> : <Booking />}
-        <Faq />
-        <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

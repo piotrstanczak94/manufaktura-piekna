@@ -1,106 +1,181 @@
 import { useState } from "react";
-import { Check, Heart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  CalendarDays,
+  ArrowDown,
+  ArrowUpRight,
+  Flower2,
+  Feather,
+  MapPin,
+  Heart,
+  Mail,
+  Camera,
+} from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { about, brand, certificates, faq, hero, rules, services, steps } from "@/content/siteContent";
+import {
+  about,
+  brand,
+  certificates,
+  hero,
+  heroPhoto,
+  highlights,
+  sectionLabels,
+  rules,
+  services,
+  steps,
+} from "@/content/siteContent";
 import { Photo, Reveal, Section, SectionHeading } from "./primitives";
+
+const highlightIcons = [Flower2, Feather, MapPin, Heart];
+const stepIcons = [CalendarDays, Mail, Camera];
 
 export function Hero() {
   return (
-    <section id="top" className="px-5 pb-20 pt-10 sm:pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
-        <div className="text-center md:text-left">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl">{hero.title}</h1>
-          <p className="mt-6 max-w-lg text-lg text-muted-foreground md:mx-0 mx-auto">{hero.subtitle}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-            <Button asChild size="lg" className="rounded-full px-8">
-              <a href="#terminy">{hero.primaryCta}</a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full border-gold px-8">
-              <a href="#portfolio">{hero.secondaryCta}</a>
-            </Button>
+    <>
+      <div className="leaf-shadow" aria-hidden>
+        {Array.from({ length: 11 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              top: i * 28,
+              transform:
+                "rotate(" + (i % 2 === 0 ? -49 + i * 6 : 12 + i * 4) + "deg)",
+              width: 75 + 36 * Math.sin(i * 1.6),
+            }}
+          />
+        ))}
+      </div>
+      <section className="wrap hero" id="powitanie">
+        <div className="lead">
+          <small>
+            {brand.tagline} <b>·</b> {brand.city}
+          </small>
+          <h1>
+            {hero.title[0]} <br />
+            {hero.title[1]} <br />
+            <em>{hero.title[2]}</em>
+          </h1>
+          <p>{hero.subtitle}</p>
+          <div className="buttons">
+            <a className="cta" href="#terminy">
+              <CalendarDays aria-hidden />
+              {hero.primaryCta}
+            </a>
+            <a href="#portfolio" className="cta line">
+              {hero.secondaryCta}
+              <ArrowDown aria-hidden />
+            </a>
           </div>
         </div>
-        <picture className="hidden md:block">
-          <source media="(min-width: 48rem)" srcSet={brand.logo} />
+        <div className="arch">
           <img
-            alt={`Logo ${brand.name} – stylizacja rzęs i paznokci`}
-            width={896}
-            height={896}
+            src={heroPhoto.src}
+            alt={heroPhoto.alt}
+            width={1052}
+            height={520}
             fetchPriority="high"
-            className="mx-auto w-full max-w-md rounded-[2rem] shadow-soft"
           />
-        </picture>
+        </div>
+      </section>
+      <div className="stripe">
+        <div className="wrap">
+          {highlights.map(({ title, detail, target }, i) => {
+            const Icon = highlightIcons[i] ?? Heart;
+            return (
+              <a href={"#" + target} key={title}>
+                <Icon aria-hidden />
+                <div>
+                  <strong>{title}</strong>
+                  {detail}
+                </div>
+              </a>
+            );
+          })}
+        </div>
       </div>
-    </section>
+    </>
   );
 }
 
-export function HowItWorks() {
+export function Studio() {
   return (
-    <Section id="jak-to-dziala" className="bg-card">
-      <SectionHeading eyebrow="Krok po kroku" title="Jak to działa" />
-      <ol className="grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <Reveal key={s.title} delay={i * 120}>
-            <li className="h-full rounded-2xl border border-border bg-background p-8 text-center">
-              <span className="font-display text-5xl text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-2xl">{s.title}</h3>
-              <p className="mt-3 text-muted-foreground">{s.text}</p>
-            </li>
-          </Reveal>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-export function Rules() {
-  return (
-    <Section id="zasady">
-      <SectionHeading eyebrow="Uczciwie i jasno" title="Zasady współpracy" />
-      <div className="mx-auto max-w-3xl divide-y divide-border rounded-2xl border border-border bg-card">
-        {rules.map((r) => (
-          <Reveal key={r.title} className="flex gap-4 p-6 sm:p-8">
-            <Heart className="mt-1 size-5 shrink-0 text-gold-deep" aria-hidden />
-            <div>
-              <h3 className="text-2xl">{r.title}</h3>
-              <p className="mt-2 text-muted-foreground">{r.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-export function Services() {
-  return (
-    <Section id="uslugi" className="bg-card">
-      <SectionHeading eyebrow="Czym się zajmuję" title="Usługi" />
-      <div className="grid gap-6 md:grid-cols-2">
-        {services.map((s, i) => (
-          <Reveal key={s.key} delay={i * 120}>
-            <article id={`uslugi-${s.key}`} className="h-full rounded-2xl border border-border bg-background p-8 sm:p-10">
-              <h3 className="text-4xl">{s.title}</h3>
-              <div className="gold-rule mt-4 w-12" aria-hidden />
-              <p className="mt-5 text-muted-foreground">{s.text}</p>
-              <ul className="mt-6 space-y-3">
-                {s.items.map((it) => (
-                  <li key={it} className="flex items-center gap-3">
-                    <Check className="size-4 text-gold-deep" aria-hidden /> {it}
-                  </li>
+    <div className="studio">
+      <div className="wrap split pad">
+        <section id="o-mnie">
+          <small>{sectionLabels.about}</small>
+          <h2>
+            {about.title} <em>{about.name}</em>
+          </h2>
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <a className="link" href="#kontakt">
+            {sectionLabels.hello} <ArrowUpRight aria-hidden />
+          </a>
+        </section>
+        <section id="uslugi">
+          <small>{sectionLabels.offer}</small>
+          <h2>{sectionLabels.services}</h2>
+          {services.map(({ key, text, title, items }) => (
+            <article key={key} id={"uslugi-" + key}>
+              <h3>
+                {key === "paznokcie" ? (
+                  <Flower2 aria-hidden />
+                ) : (
+                  <Feather aria-hidden />
+                )}
+                {title}
+              </h3>
+              <p>{text}</p>
+              <ul className="list">
+                {items.map((name) => (
+                  <li key={name}>{name}</li>
                 ))}
               </ul>
             </article>
-          </Reveal>
-        ))}
+          ))}
+        </section>
       </div>
-    </Section>
+    </div>
   );
 }
-
+export function HowItWorks() {
+  return (
+    <section id="jak-to-dziala" className="wrap pad">
+      <div className="intro">
+        <small>{sectionLabels.process}</small>
+        <h2>
+          {sectionLabels.how} <em>{sectionLabels.works}</em>
+        </h2>
+      </div>
+      <ol className="steps">
+        {steps.map((s, i) => {
+          const Icon = stepIcons[i] ?? Heart;
+          return (
+            <li key={s.title}>
+              <Icon aria-hidden />
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+export function Rules() {
+  return (
+    <section id="zasady">
+      <small>{sectionLabels.terms}</small>
+      <h3>{sectionLabels.rules}</h3>
+      {rules.map((r) => (
+        <article key={r.title}>
+          <strong>{r.title}</strong>
+          <p>{r.text}</p>
+        </article>
+      ))}
+    </section>
+  );
+}
 export function Certificates() {
   const [active, setActive] = useState<number | null>(null);
   if (!certificates.length) return null;
@@ -118,60 +193,42 @@ export function Certificates() {
               aria-label={`Powiększ certyfikat: ${c.course}`}
             >
               <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border transition-shadow group-hover:shadow-soft">
-                <Photo src={c.src} alt={`Certyfikat: ${c.course}`} label="Skan certyfikatu" />
+                <Photo
+                  src={c.src}
+                  alt={`Certyfikat: ${c.course}`}
+                  label="Skan certyfikatu"
+                />
               </div>
               <p className="mt-3 font-display text-xl">{c.course}</p>
-              <p className="text-sm text-muted-foreground">{c.organizer} · {c.year}</p>
+              <p className="text-sm text-muted-foreground">
+                {c.organizer} · {c.year}
+              </p>
             </button>
           </li>
         ))}
       </ul>
-      <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
+      <Dialog
+        open={active !== null}
+        onOpenChange={(o) => !o && setActive(null)}
+      >
         <DialogContent className="max-w-3xl">
-          <DialogTitle className="font-display text-2xl">{cert?.course}</DialogTitle>
+          <DialogTitle className="font-display text-2xl">
+            {cert?.course}
+          </DialogTitle>
           <div className="aspect-[4/3] overflow-hidden rounded-xl">
-            {cert && <Photo src={cert.src} alt={`Certyfikat: ${cert.course}`} label="Skan certyfikatu" />}
+            {cert && (
+              <Photo
+                src={cert.src}
+                alt={`Certyfikat: ${cert.course}`}
+                label="Skan certyfikatu"
+              />
+            )}
           </div>
-          <p className="text-sm text-muted-foreground">{cert?.organizer} · {cert?.year}</p>
+          <p className="text-sm text-muted-foreground">
+            {cert?.organizer} · {cert?.year}
+          </p>
         </DialogContent>
       </Dialog>
-    </Section>
-  );
-}
-
-export function About() {
-  return (
-    <Section id="o-mnie" className="bg-card">
-      <div className="mx-auto max-w-2xl">
-        <Reveal>
-          <p className="eyebrow">O mnie</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl">{about.title}</h2>
-          <div className="gold-rule mt-5 w-16" aria-hidden />
-          <div className="mt-6 space-y-4 text-muted-foreground">
-            {about.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </Section>
-  );
-}
-
-export function Faq() {
-  return (
-    <Section id="faq" className="bg-card">
-      <SectionHeading eyebrow="Pytania" title="Najczęstsze pytania" />
-      <Reveal className="mx-auto max-w-3xl">
-        <Accordion type="single" collapsible className="rounded-2xl border border-border bg-background px-6">
-          {faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`}>
-              <AccordionTrigger className="font-display text-xl hover:no-underline">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">{f.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </Reveal>
     </Section>
   );
 }

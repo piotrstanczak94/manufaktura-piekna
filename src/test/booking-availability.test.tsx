@@ -110,16 +110,28 @@ it("reveals the form after choosing a time and summarizes the submitted request"
     expect(studio).toBeRequired();
     expect(studio).not.toBeChecked();
     fireEvent.click(mobile);
-    const area = screen.getByRole("combobox", { name: /Dzielnica/ });
-    expect(area).toBeRequired();
-    expect(area).toBeInvalid();
-    fireEvent.change(area, { target: { value: "Suchy Las" } });
+    const region = screen.getByLabelText(/Miasto lub gmina/);
+    expect(region).toBeRequired();
+    expect(region).toBeInvalid();
+    fireEvent.change(region, { target: { value: "Poznań" } });
+    expect(screen.queryByLabelText(/Miejscowość/)).toBeNull();
+    expect(screen.getByLabelText(/Ulica lub osiedle/)).toBeRequired();
+    expect(screen.getByLabelText(/Numer mieszkania/)).not.toBeRequired();
     fireEvent.click(studio);
-    expect(screen.queryByLabelText(/Dzielnica/)).toBeNull();
+    expect(screen.queryByLabelText(/Ulica lub osiedle/)).toBeNull();
+    expect(screen.queryByLabelText(/Kod pocztowy/)).toBeNull();
     fireEvent.click(mobile);
-    fireEvent.change(screen.getByLabelText(/Dzielnica/), {
-      target: { value: "Suchy Las" },
-    });
+    const fill = (label: RegExp, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    fill(/Miasto lub gmina/, "Komorniki");
+    fill(/Miejscowość/, "Plewiska");
+    fill(/Miasto lub gmina/, "Suchy Las");
+    expect(screen.getByLabelText(/Miejscowość/)).toHaveValue("");
+    fill(/Miejscowość/, "Złotniki");
+    fill(/Ulica lub osiedle/, "Testowa");
+    fill(/Numer domu/, "12B");
+    fill(/Numer mieszkania/, "5");
+    fill(/Kod pocztowy/, "62002");
     const adult = screen.getByRole("checkbox", { name: /18 lat/ });
     const photos = screen.getByRole("checkbox", { name: /wykonanie zdjęć/ });
     expect(adult).toBeRequired();
@@ -143,7 +155,14 @@ it("reveals the form after choosing a time and summarizes the submitted request"
     expect(send).toHaveBeenCalledWith({
       data: expect.objectContaining({
         location: "mobile",
-        area: "Suchy Las",
+        address: {
+          municipality: "Suchy Las",
+          city: "Złotniki",
+          street: "Testowa",
+          house: "12B",
+          apartment: "5",
+          postalCode: "62-002",
+        },
         adult: true,
         consentPhotos: false,
         turnstileToken: "valid-token",

@@ -61,6 +61,20 @@ test("only the confirmed request occupies a slot, releasing it restores availabi
   await assert.rejects(data.book(booking), /dostępny/);
 });
 
+test("dashboard keeps the complete travel address alongside legacy district entries", async () => {
+  const data = store(localDatabase());
+  await data.addSlots([tomorrow]);
+  const [{ id: slotId }] = await data.freeSlots();
+  const areas = ["Jeżyce", "Testowa 12A m. 8, 62-264 Plewiska (gm. Komorniki)"];
+  for (const area of areas) {
+    await data.book({ ...bookingFor(slotId), location: "mobile", area });
+  }
+  assert.deepEqual(
+    (await data.dashboard()).bookings.map((b) => b.travel_area).sort(),
+    areas,
+  );
+});
+
 test("records a home visit without photo consent and keeps a separate stylist notification status", async () => {
   const data = store(localDatabase());
   await data.addSlots([tomorrow]);

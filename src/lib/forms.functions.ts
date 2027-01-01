@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { bookingFeedback, serviceOptions } from "@/content/siteContent";
+import { travelAddress, formatAddress } from "./travelAddress";
 
 const bookingSchema = z
   .object({
     location: z.enum(["studio", "mobile"]),
-    area: z.string().trim().min(1).max(100).optional(),
+    address: travelAddress.optional(),
     slotId: z.guid(),
     name: z.string().trim().min(2).max(80),
     phone: z
@@ -22,15 +23,19 @@ const bookingSchema = z
     turnstileToken: z.string().min(1).max(2048).optional(),
     website: z.string().max(0).optional(), // honeypot – musi zostać pusty
   })
-  .refine((data) => data.location === "studio" || !!data.area, {
-    path: ["area"],
-    message: "Podaj dzielnicę lub miejscowość.",
+  .refine((data) => data.location === "studio" || !!data.address, {
+    path: ["address"],
+    message: "Podaj adres wizyty.",
   });
 
 export const submitBooking = createServerFn({ method: "POST" })
   .validator((d) => bookingSchema.parse(d))
   .handler(async ({ data }) => {
-    const { turnstileToken, ...booking } = data;
+    const { turnstileToken, address, ...booking } = data;
+    const area =
+      booking.location === "mobile" && address
+        ? formatAddress(address)
+        : undefined;
     const { verifyBookingChallenge } = await import("./turnstile.server");
     if (!(await verifyBookingChallenge(turnstileToken))) {
       return { ok: false, reason: "verification" } as const;
@@ -43,7 +48,7 @@ export const submitBooking = createServerFn({ method: "POST" })
     const { data: store } = await connect();
     const mailer = await bookingMailer();
     const id = await store
-      .book(booking, Boolean(mailer))
+      .book({ ...booking, area }, Boolean(mailer))
       .catch((error: unknown) => {
         if (
           error instanceof Error &&

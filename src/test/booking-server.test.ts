@@ -1,4 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
+import { travelPlaces } from "@/content/travelPlaces";
+import { travelAddress } from "@/lib/travelAddress";
 import { submitBooking } from "@/lib/forms.functions";
 
 const { book, notify, verify } = vi.hoisted(() => ({
@@ -87,7 +89,82 @@ it("accepts existing identifiers with a non-RFC UUID variant", async () => {
   expect(book).toHaveBeenCalledWith(expect.objectContaining({ slotId }), true);
 });
 
+const address = {
+  municipality: "Komorniki",
+  city: "Plewiska",
+  street: "Testowa",
+  house: "12A",
+  apartment: "8",
+  postalCode: "62264",
+};
+it("accepts every listed locality in Poznań and all 11 adjacent municipalities", () => {
+  expect(travelPlaces.map((p) => p.municipality).sort()).toEqual(
+    [
+      "Poznań",
+      "Luboń",
+      "Czerwonak",
+      "Dopiewo",
+      "Kleszczewo",
+      "Komorniki",
+      "Kórnik",
+      "Mosina",
+      "Rokietnica",
+      "Suchy Las",
+      "Swarzędz",
+      "Tarnowo Podgórne",
+    ].sort(),
+  );
+  for (const { municipality, cities } of travelPlaces) {
+    expect(cities.length).toBeGreaterThan(0);
+    expect(new Set(cities).size).toBe(cities.length);
+    for (const city of cities) {
+      expect(
+        travelAddress.safeParse({ ...address, municipality, city }).success,
+      ).toBe(true);
+    }
+  }
+});
+
+it("saves the validated address only for home visits", async () => {
+  await submitBooking({ data: { ...input, location: "mobile", address } });
+  expect(book.mock.calls[0]![0].area).toBe(
+    "Testowa 12A m. 8, 62-264 Plewiska (gm. Komorniki)",
+  );
+  expect(book.mock.calls[0]![0]).not.toHaveProperty("address");
+  await submitBooking({
+    data: {
+      ...input,
+      location: "mobile",
+      address: {
+        ...address,
+        municipality: "Poznań",
+        city: "Poznań",
+        postalCode: "60-001",
+        apartment: "",
+      },
+    },
+  });
+  expect(book.mock.calls[1]![0].area).toBe("Testowa 12A, 60-001 Poznań");
+  await submitBooking({ data: { ...input, address } });
+  expect(book.mock.calls[2]![0].area).toBeUndefined();
+  expect(book.mock.calls[2]![0]).not.toHaveProperty("address");
+});
+
 it.each([
+  ...[
+    { city: "Warszawa" },
+    { city: "Luboń" },
+    { municipality: "Puszczykowo", city: "Puszczykowo" },
+    { street: " " },
+    { street: "X".repeat(70) },
+    { house: "" },
+    { house: "abc" },
+    { apartment: "!" },
+    { postalCode: "60-00" },
+  ].map((change) => ({
+    location: "mobile",
+    address: { ...address, ...change },
+  })),
   { service: "Nieobsługiwana usługa" },
   { adult: false },
   { location: "mobile", area: " " },
