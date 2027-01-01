@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { CalendarDays, Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { CalendarDays } from "lucide-react";
 import { brand, nav, hero } from "@/content/siteContent";
 
 export function Wordmark() {
@@ -13,10 +13,14 @@ export function Wordmark() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
       }}
     >
       <div className="wrap">
@@ -33,13 +37,19 @@ export function Header() {
           {hero.book}
         </a>
         <button
+          ref={menuButton}
+          type="button"
           aria-expanded={open}
           aria-controls="site-nav"
           className="menu"
           aria-label={open ? "Zamknij menu" : "Otwórz menu"}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((previous) => !previous)}
         >
-          {open ? <X /> : <Menu />}
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </div>
     </header>

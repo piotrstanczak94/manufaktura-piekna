@@ -77,20 +77,20 @@ export function Hero() {
         </div>
       </section>
       <div className="stripe">
-        <div className="wrap">
-          {highlights.map(({ title, detail, target }, i) => {
+        <ul className="wrap" role="list">
+          {highlights.map(({ title, detail }, i) => {
             const Icon = highlightIcons[i] ?? Heart;
             return (
-              <a href={"#" + target} key={title}>
+              <li key={title}>
                 <Icon aria-hidden />
                 <div>
                   <strong>{title}</strong>
                   {detail}
                 </div>
-              </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </>
   );

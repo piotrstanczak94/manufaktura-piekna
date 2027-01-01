@@ -157,7 +157,6 @@
     font-size: 15px;
   }
   nav a:hover,
-  .link:hover,
   .social a:hover {
     color: var(--rose);
     text-decoration: underline;
@@ -248,20 +247,22 @@
   }
   .stripe .wrap {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding-block: 30px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    padding: 30px 0;
   }
-  .stripe a {
+  .stripe li {
     display: flex;
     gap: 20px;
     align-items: center;
-    justify-content: center;
+    padding-inline: clamp(10px, 1.3vw, 24px);
     font-size: 14px;
     color: #664844;
     line-height: 1.45;
+    border-inline-start: 1px solid transparent;
   }
-  .stripe a + a {
-    border-left: 1px solid #dabcb4;
+  .stripe li + li {
+    border-inline-start-color: #dabcb4;
   }
   .stripe svg {
     width: 37px;
@@ -271,7 +272,7 @@
   }
   .stripe strong {
     display: block;
-    font: 500 16px/1.6 var(--serif);
+    font: 500 16px/1.6 Georgia, "Times New Roman", serif;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #542b2b;
@@ -383,6 +384,14 @@
     padding-bottom: 4px;
     color: #843f3d;
     font-weight: 550;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .link > svg {
+      transition: transform 160ms ease-out;
+    }
+    .link:hover > svg {
+      transform: translate(3px, -3px);
+    }
   }
   #uslugi {
     border-left: 1px solid var(--line);
@@ -652,7 +661,7 @@
       padding: 0 18px;
       gap: 7px;
     }
-    .stripe a {
+    .stripe li {
       gap: 12px;
     }
     .lead p {
@@ -690,26 +699,64 @@
     }
   }
   @media (max-width: 880px) {
-    nav {
-      display: none;
-    }
-    nav.open {
+    header nav {
       display: grid;
       position: absolute;
-      top: 100%;
+      inset: 100% 0 auto;
       background: #fffaf6;
       padding: 24px;
-      width: 100%;
-      left: 0;
       text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        transform 200ms ease,
+        opacity 180ms ease,
+        visibility 0s 200ms;
+    }
+    header nav.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 80ms, 80ms, 0s;
     }
     .menu {
       display: grid;
       margin-left: 18px;
     }
-    .menu svg {
+    .menu-icon {
+      display: grid;
+      place-items: center;
       width: 25px;
       height: 25px;
+    }
+    .menu-icon > span {
+      grid-area: 1 / 1;
+      width: 21px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: currentColor;
+      transition:
+        transform 200ms ease 35ms,
+        opacity 140ms ease 35ms;
+    }
+    .menu-icon > span:first-child {
+      transform: translateY(-6px);
+    }
+    .menu-icon > span:last-child {
+      transform: translateY(6px);
+    }
+    .menu[aria-expanded="true"] .menu-icon > span:first-child {
+      transform: rotate(45deg);
+    }
+    .menu[aria-expanded="true"] .menu-icon > span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0.5);
+    }
+    .menu[aria-expanded="true"] .menu-icon > span:last-child {
+      transform: rotate(-45deg);
     }
     header .cta {
       margin-left: auto;
@@ -729,7 +776,7 @@
     .stripe strong {
       font-size: 13px;
     }
-    .stripe a {
+    .stripe li {
       font-size: 12px;
     }
     .all .item,
@@ -857,19 +904,17 @@
       margin: auto;
     }
     .stripe .wrap {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 0;
       padding: 24px 0;
     }
-    .stripe a {
-      justify-content: start;
-      padding-left: 9%;
+    .stripe li {
+      padding-inline: 8px;
       font-size: 11px;
       gap: 9px;
     }
-    .stripe a:nth-child(odd) {
-      border: none;
-      padding-left: 1%;
+    .stripe li:nth-child(odd) {
+      border-inline-start-color: transparent;
     }
     .stripe strong {
       font-size: 12px;
@@ -1035,7 +1080,7 @@
     h1 {
       font-size: 11.5vw;
     }
-    .stripe a {
+    .stripe li {
       gap: 4px;
     }
     .stripe strong {

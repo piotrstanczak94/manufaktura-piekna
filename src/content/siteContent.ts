@@ -118,10 +118,10 @@ export const steps = [
 const materialFee = "50–80 zł";
 
 export const highlights = [
-  { title: "Paznokcie", detail: "Hybryda i żel", target: "uslugi-paznokcie" },
-  { title: "Rzęsy", detail: "Przedłużanie rzęs", target: "uslugi-rzesy" },
-  { title: "Poznań i okolice", detail: "Studio lub dojazd", target: "terminy" },
-  { title: materialFee, detail: "Opłata za materiały", target: "zasady" },
+  { title: "Paznokcie", detail: "Hybryda i żel" },
+  { title: "Rzęsy", detail: "Przedłużanie rzęs" },
+  { title: "Poznań i\u00A0okolice", detail: "Studio lub dojazd" },
+  { title: materialFee, detail: "Opłata za materiały" },
 ];
 export const sectionLabels = {
   about: "O mnie",
